@@ -1,5 +1,6 @@
 import "./style.css";
 import "./birthday.css";
+import "./revamp.css";
 import { initMusic } from "./music.js";
 import { initEntrance } from "./entrance.js";
 import photos from "./photos.json";
