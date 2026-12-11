@@ -15,7 +15,7 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
     <div class="welcome-content">
       <div class="welcome-eyebrow"><span>✧</span> JANUARY 07 · YOUR DAY, MY LOVE <span>✧</span></div>
       <div class="welcome-portrait"><div class="portrait-halo"></div><img src="${photo.src}" alt="Beautiful Samu in the seaside sunshine" width="${photo.width}" height="${photo.height}" fetchpriority="high"><span class="portrait-flower" aria-hidden="true">🌸</span><span class="portrait-heart" aria-hidden="true">🤍</span><span class="portrait-sparkle" aria-hidden="true">✧</span></div>
-      <h1 id="welcome-title"><span class="welcome-title-top">Happy birthday</span><span class="welcome-title-middle">my beautiful baby</span><span class="welcome-name">samuuuu<span class="name-heart" aria-hidden="true">♡</span></span></h1>
+      <h1 id="welcome-title" tabindex="-1"><span class="welcome-title-top">Happy birthday</span><span class="welcome-title-middle">my beautiful baby</span><span class="welcome-name">samuuuu<span class="name-heart" aria-hidden="true">♡</span></span></h1>
       <div class="welcome-emojis" aria-hidden="true">🥹 <span>🤍</span> 🌷 <span>✨</span> 🎂</div>
       <p class="welcome-message">The clock strikes twelve. And all my wishes are for you.<br>Here’s a little world I made with all my love.</p>
       <button class="button welcome-enter" id="enter-birthday">Come in, birthday girl ${icon('arrow')}</button>
@@ -29,7 +29,7 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
   const rain = dialog.querySelector('.welcome-rain');
   const canvas = dialog.querySelector('canvas');
   const context = canvas.getContext('2d');
-  let frame, started = 0, closingTimer;
+  let frame, started = 0, closingTimer, previousFrame = 0, returnFocus;
   let width = 0, height = 0, particles = [], launched = 0;
 
   function resize() {
@@ -53,6 +53,8 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
   function animate(now) {
     if (!dialog.open || document.hidden || reducedMotion.matches) return;
     const elapsed = now - started;
+    const step = previousFrame ? Math.min((now - previousFrame) / 16.67, 2) : 1;
+    previousFrame = now;
     context.clearRect(0, 0, width, height);
     if (launched < 8 && elapsed > launched * 1200) {
       const left = launched % 2 === 0;
@@ -61,7 +63,7 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
     }
     for (const p of particles) {
       p.lastX = p.x; p.lastY = p.y;
-      p.x += p.vx; p.y += p.vy; p.vx *= .994; p.vy += .012; p.life -= p.decay;
+      p.x += p.vx * step; p.y += p.vy * step; p.vx *= Math.pow(.994,step); p.vy += .012 * step; p.life -= p.decay * step;
       if (p.life <= 0) continue;
       context.globalAlpha = Math.max(0,p.life) * .75;
       context.strokeStyle = p.color;
@@ -91,16 +93,17 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
       fragment.append(item);
     }
     rain.append(fragment);
-    started=performance.now();launched=0;particles=[];
+    started=performance.now();previousFrame=0;launched=0;particles=[];
     frame=requestAnimationFrame(animate);
   }
 
-  function show() {
+  function show(fromReplay = false) {
     clearTimeout(closingTimer);
     dialog.classList.remove('welcome-leaving');
     document.body.classList.add('modal-open');
     dialog.showModal();
-    document.getElementById('enter-birthday').focus({preventScroll:true});
+    returnFocus = document.getElementById(fromReplay ? 'replay-entrance' : 'hero-title');
+    document.getElementById('welcome-title').focus({preventScroll:true});
     music.sync();
     shower();
   }
@@ -114,9 +117,11 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
   dialog.addEventListener('close',()=>{
     cancelAnimationFrame(frame);rain.replaceChildren();particles=[];context.clearRect(0,0,width,height);
     if (!document.querySelector('dialog[open]')) document.body.classList.remove('modal-open');
-    document.getElementById('replay-entrance').focus({preventScroll:true});
+    returnFocus.setAttribute('tabindex', '-1');
+    returnFocus.focus({preventScroll:true});
+    if (returnFocus.id === 'replay-entrance') returnFocus.removeAttribute('tabindex');
   });
-  document.getElementById('replay-entrance').addEventListener('click',show);
+  document.getElementById('replay-entrance').addEventListener('click',()=>show(true));
   window.addEventListener('resize',()=>{if(dialog.open)resize();});
   document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);if(!document.hidden&&dialog.open&&!reducedMotion.matches)frame=requestAnimationFrame(animate);});
   reducedMotion.addEventListener('change',()=>{if(dialog.open)shower();});

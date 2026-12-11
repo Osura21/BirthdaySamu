@@ -1,4 +1,7 @@
 import "./style.css";
+import "./birthday.css";
+import { initMusic } from "./music.js";
+import { initEntrance } from "./entrance.js";
 import photos from "./photos.json";
 import { letter, reasons } from "./content.js";
 
@@ -71,18 +74,19 @@ document.querySelector("#app").innerHTML = `
       <a class="nav-link" href="#memories">The memories</a>
       <a class="nav-link" href="#surprise">A little surprise ${icon("sparkle")}</a>
     </nav>
-    <button class="sound-button" id="sound-toggle" aria-pressed="false" aria-label="Play gentle background music">${icon("music")}<span>Sound off</span><i class="sound-dot"></i></button>
+    <button class="sound-button" id="sound-toggle" data-music-toggle aria-pressed="true" aria-label="Mute birthday music">${icon("music")}<span>Sound on</span><i class="sound-dot"></i></button>
   </header>
   <main>
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-copy">
         <div class="eyebrow birthday-eyebrow"><span class="tiny-star">✦</span> JANUARY 07 <span class="eyebrow-divider"></span> THE WORLD GOT LUCKIER</div>
-        <h1 id="hero-title">Some souls<br>make life<br><em>feel like magic.</em></h1>
+        <h1 id="hero-title">Happy birthday,<br>my beautiful<br><em>baby Samu.</em></h1>
         <p class="hero-dedication">You’re my favourite kind, Samu.</p>
         <p class="hero-description">A little universe of our memories, a few hidden surprises,<br class="desktop-br"> and all the love I can fit into a screen. Just for you.</p>
         <div class="hero-actions"><a class="button button-primary" href="#memories">Enter our little universe ${icon("diagonal")}</a><button class="letter-link" data-open-letter>A note for you ${icon("heart")}</button></div>
         <div class="made-with"><span class="small-line"></span> MADE WITH LOVE, BY OSURA</div>
+        <button class="replay-entrance" id="replay-entrance">A little midnight magic, again ${icon("sparkle")}</button>
       </div>
       <div class="hero-art" aria-label="A constellation of our favourite photographs">
         <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
@@ -318,79 +322,8 @@ document
   .getElementById("replay-wish")
   .addEventListener("click", () => celebrate());
 
-// A soft, original music-box motif, generated locally. Sound only starts on a tap.
-let audioContext,
-  musicInterval,
-  masterGain,
-  musicOn = false,
-  noteIndex = 0;
-const melody = [
-  523.25, 659.25, 783.99, 987.77, 880, 783.99, 659.25, 587.33, 523.25, 659.25,
-  783.99, 1046.5, 987.77, 783.99, 659.25, 523.25,
-];
-function playTone(frequency, time, duration, volume) {
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  oscillator.type = "sine";
-  oscillator.frequency.value = frequency;
-  gain.gain.setValueAtTime(0, time);
-  gain.gain.linearRampToValueAtTime(volume, time + 0.025);
-  gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
-  oscillator.connect(gain);
-  gain.connect(masterGain);
-  oscillator.start(time);
-  oscillator.stop(time + duration + 0.05);
-  oscillator.onended = () => {
-    oscillator.disconnect();
-    gain.disconnect();
-  };
-}
-function musicTick() {
-  if (!musicOn || document.hidden) return;
-  const t = audioContext.currentTime;
-  playTone(melody[noteIndex % melody.length], t, 2.6, 0.13);
-  if (noteIndex % 4 === 0) {
-    playTone(130.81, t, 4, 0.1);
-    playTone(noteIndex % 8 === 0 ? 196 : 174.61, t, 4, 0.06);
-  }
-  noteIndex++;
-}
-document.getElementById("sound-toggle").addEventListener("click", async () => {
-  const b = document.getElementById("sound-toggle");
-  try {
-    if (!audioContext) {
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-      masterGain = audioContext.createGain();
-      masterGain.gain.value = 0.45;
-      masterGain.connect(audioContext.destination);
-    }
-    if (!musicOn) {
-      await audioContext.resume();
-      musicOn = true;
-      masterGain.gain.setTargetAtTime(0.45, audioContext.currentTime, 0.15);
-      musicTick();
-      musicInterval = setInterval(musicTick, 720);
-    } else {
-      musicOn = false;
-      clearInterval(musicInterval);
-      masterGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.1);
-    }
-    b.setAttribute("aria-pressed", String(musicOn));
-    b.setAttribute(
-      "aria-label",
-      musicOn ? "Mute background music" : "Play gentle background music",
-    );
-    b.querySelector("span").textContent = musicOn ? "Sound on" : "Sound off";
-  } catch {
-    document.getElementById("announcement").textContent =
-      "Sound is unavailable in this browser. All the little surprises are still here.";
-  }
-});
-document.addEventListener("visibilitychange", () => {
-  if (!audioContext) return;
-  if (document.hidden) audioContext.suspend();
-  else if (musicOn) audioContext.resume();
-});
+const music = initMusic();
+initEntrance({ photo: photo(7), icon, reducedMotion, music });
 
 // Star dust and celebration particles share no outside services or trackers.
 const starCanvas = document.getElementById("stardust");
@@ -418,7 +351,7 @@ function drawStars(t = 0) {
   for (const s of stars) {
     starCtx.globalAlpha =
       0.2 + (0.5 + 0.5 * Math.sin(t * 0.0005 + s.phase)) * 0.55;
-    starCtx.fillStyle = "#dfc9ff";
+    starCtx.fillStyle = "#9d76b0";
     starCtx.beginPath();
     starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
     starCtx.fill();

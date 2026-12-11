@@ -7,6 +7,8 @@ const errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()}: ${r.url()}`);});
 await page.goto('http://127.0.0.1:4177',{waitUntil:'networkidle'});
+await page.locator('#enter-birthday').tap();
+await page.locator('#birthday-welcome').waitFor({state:'hidden'});
 await page.locator('#heart-scene canvas').waitFor({state:'visible'});
 await page.locator('#open-surprise').tap();
 await page.locator('#blow-candle').tap();
