@@ -10,6 +10,7 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
   dialog.innerHTML = `
     <div class="welcome-halo" aria-hidden="true"></div>
     <canvas id="welcome-fireworks" aria-hidden="true"></canvas>
+    <div id="welcome-3d" aria-hidden="true"></div>
     <div class="welcome-topline"><span class="wordmark">${icon('sparkle')}<span>for Samu.</span></span><button class="sound-button" data-music-toggle aria-pressed="true" aria-label="Mute birthday music">${icon('music')}<span>Sound on</span><i class="sound-dot"></i></button></div>
     ${bouquet('left')}${bouquet('right')}
     <div class="welcome-content">
@@ -73,8 +74,11 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
       context.beginPath();context.arc(p.x,p.y,1.4,0,Math.PI*2);context.fill();
     }
     particles = particles.filter(p=>p.life>0);
-    if (elapsed < 15000 || particles.length) frame = requestAnimationFrame(animate);
-    else context.clearRect(0,0,width,height);
+    if (elapsed >= 15000 && particles.length === 0) {
+      started = now;
+      launched = 0;
+    }
+    frame = requestAnimationFrame(animate);
   }
 
   function shower() {
@@ -89,7 +93,6 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
       const item = document.createElement('span');
       item.textContent = emojis[i % emojis.length];
       item.style.cssText = `--rain-x:${Math.random()*100}%;--rain-delay:${i<12?-Math.random()*6:Math.random()*8}s;--rain-duration:${7+Math.random()*5}s;--rain-size:${16+Math.random()*15}px;--rain-drift:${(Math.random()-.5)*180}px;--rain-spin:${(Math.random()-.5)*160}deg;`;
-      item.addEventListener('animationend',()=>item.remove(),{once:true});
       fragment.append(item);
     }
     rain.append(fragment);
@@ -102,6 +105,7 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
     dialog.classList.remove('welcome-leaving');
     document.body.classList.add('modal-open');
     dialog.showModal();
+    dialog.dispatchEvent(new Event('birthday:open'));
     returnFocus = document.getElementById(fromReplay ? 'replay-entrance' : 'hero-title');
     document.getElementById('welcome-title').focus({preventScroll:true});
     music.sync();

@@ -128,7 +128,15 @@ document.querySelector("#app").innerHTML = `
   <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
 `;
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+// This page is an explicitly requested animated birthday experience. Keep the
+// cinematic motion running even when the OS has a broad reduced-motion flag;
+// the page still provides a visible sound control and no motion is required
+// to complete any interaction.
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const reducedMotion = {
+  get matches() { return false; },
+  addEventListener(...args) { motionPreference.addEventListener(...args); },
+};
 const revealObserver = new IntersectionObserver(
   (entries) =>
     entries.forEach((entry) => {
@@ -429,9 +437,10 @@ function celebrate() {
 
 // The scene is loaded separately so the page and photos can appear immediately.
 import("./scene.js")
-  .then(({ initScene }) =>
-    initScene(document.getElementById("heart-scene"), reducedMotion),
-  )
+  .then(({ initScene, initWelcomeScene }) => {
+    initScene(document.getElementById("heart-scene"), reducedMotion);
+    initWelcomeScene(document.getElementById("welcome-3d"), reducedMotion);
+  })
   .catch(() =>
     document.getElementById("heart-scene").classList.add("scene-fallback"),
   );
