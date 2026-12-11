@@ -1,0 +1,20 @@
+{
+  "name": "a-universe-for-samu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "node scripts/prepare-assets.mjs && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "assets": "node scripts/prepare-assets.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "sharp": "^0.35.6",
+    "vite": "^7.1.9"
+  }
+}
