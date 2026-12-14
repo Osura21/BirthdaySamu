@@ -139,7 +139,7 @@ footer > span:nth-child(3) { color: #9c87a7; }
 .welcome-title-middle { margin-top: 9px; font-size: clamp(40px,4.4vw,64px); font-style: italic; color: #a486b4; }
 #welcome-title > .welcome-name { font-family: Allura,cursive; font-size: clamp(90px,9vw,130px); letter-spacing: -3px; color: #89639f; margin-top: 3px; padding-right: 15px; line-height: .92; position: relative; }
 .name-heart { position: absolute; font-family: var(--serif); font-size: 38px; transform: rotate(13deg); margin: 18px 0 0 8px; color: #bea0cb; }
-.welcome-emojis { font-family: 'Segoe UI Emoji','Apple Color Emoji',sans-serif; font-size: 22px; letter-spacing: 8px; margin: 16px 0; }
+.welcome-emojis { font-size: 22px; letter-spacing: 8px; margin: 16px 0; }
 .welcome-emojis > span { display: inline-block; transform: translateY(-3px); }
 .welcome-message { color: #9d8c9e; font-size: 11px; line-height: 1.9; letter-spacing: .1px; }
 .welcome-enter { margin-top: 24px; background: #9976ad; border: 1px solid #ae8bc0; color: #fff; padding: 17px 27px; border-radius: 50px; box-shadow: 0 8px 25px #8f65a22b,inset 0 1px 0 #ffffff26; font-size: 11px; letter-spacing: .25px; }
