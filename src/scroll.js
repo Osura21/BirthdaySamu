@@ -6,6 +6,8 @@ export function initSmoothScroll() {
   let frame = 0, targetY = scrollY, position = scrollY, lastWritten = scrollY;
   let previousTime = 0, mode = '', destination = null, direction = 0;
   let anchorStart = 0, anchorFrom = 0, anchorDuration = 0;
+  const wheelDamping = 180;
+  const anchorBaseDuration = 720;
   const clamp = (value) => Math.max(0, Math.min(Math.max(0, document.documentElement.scrollHeight - innerHeight), value));
   const blocked = () => document.hidden || document.body.classList.contains('modal-open');
 
@@ -34,7 +36,7 @@ export function initSmoothScroll() {
       finished = progress === 1;
     } else {
       const elapsed = Math.min(64, Math.max(1, now - previousTime));
-      position += (targetY - position) * (1 - Math.exp(-elapsed / 95));
+      position += (targetY - position) * (1 - Math.exp(-elapsed / wheelDamping));
       finished = Math.abs(targetY - position) < 0.5;
     }
     previousTime = now;
@@ -92,7 +94,7 @@ export function initSmoothScroll() {
     }
     mode = 'anchor';
     anchorStart = performance.now();
-    anchorDuration = Math.min(1000, 450 + Math.abs(targetY - anchorFrom) * 0.08);
+    anchorDuration = Math.min(1500, anchorBaseDuration + Math.abs(targetY - anchorFrom) * 0.12);
     frame = requestAnimationFrame(tick);
   }, options);
   for (const type of ['touchstart', 'pointerdown', 'resize', 'pagehide', 'popstate']) {

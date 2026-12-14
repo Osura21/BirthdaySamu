@@ -1569,6 +1569,11 @@ body,
 }
 
 html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+html {
   scrollbar-color: #c28be8 #f5eff9;
 }
 
