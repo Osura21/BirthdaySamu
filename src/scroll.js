@@ -41,7 +41,9 @@ export function initSmoothScroll() {
     }
     previousTime = now;
     if (finished) position = targetY;
-    window.scrollTo({ top: position, behavior: 'instant' });
+    // The numeric form is synchronous. Using a behavior object here can make
+    // Chromium queue a native animation for every frame, which feels laggy.
+    window.scrollTo(0, position);
     lastWritten = scrollY;
     if (finished) { focusDestination(); cancel(); }
     else frame = requestAnimationFrame(tick);
@@ -89,7 +91,7 @@ export function initSmoothScroll() {
     destination = section;
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
     if (motion.matches) {
-      window.scrollTo({ top: targetY, behavior: 'instant' });
+      window.scrollTo(0, targetY);
       focusDestination(); cancel(); return;
     }
     mode = 'anchor';
@@ -103,9 +105,9 @@ export function initSmoothScroll() {
   window.addEventListener('keydown', (event) => {
     if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', 'Escape', ' ', 'Tab'].includes(event.key)) cancel();
   }, options);
-  window.addEventListener('scroll', () => {
-    if (frame && Math.abs(scrollY - lastWritten) > 2) cancel();
-  }, { ...options, passive: true });
+  // Wheel, touch and keyboard handlers already cancel an in-progress motion.
+  // Do not listen to every scroll event: browsers dispatch one for our own
+  // frame writes too, which can repeatedly interrupt the easing loop.
   document.addEventListener('visibilitychange', cancel, options);
   motion.addEventListener('change', cancel, options);
   return () => { cancel(); events.abort(); };
