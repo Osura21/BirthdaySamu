@@ -54,7 +54,7 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
   function resize() {
     width = innerWidth;
     height = innerHeight;
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const dpr = 1;
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -62,8 +62,8 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
 
   function burst(x, y) {
     const colors = ['#c1a0da', '#d7b37d', '#d2a4b8', '#ae9ac7', '#d4b7df'];
-    for (let i = 0; i < 58; i++) {
-      const angle = (i / 58) * Math.PI * 2;
+    for (let i = 0; i < 32; i++) {
+      const angle = (i / 32) * Math.PI * 2;
       const speed = 1.1 + Math.random() * 2.6;
       particles.push({ x, y, lastX:x, lastY:y, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed, life:1, decay:.004 + Math.random()*.003, color:colors[i%colors.length] });
     }
@@ -71,6 +71,7 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
 
   function animate(now) {
     if (!dialog.open || document.hidden || reducedMotion.matches) return;
+    if(previousFrame && now-previousFrame<32){frame=requestAnimationFrame(animate);return;}
     const elapsed = now - started;
     const step = previousFrame ? Math.min((now - previousFrame) / 16.67, 2) : 1;
     previousFrame = now;
@@ -106,7 +107,7 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
     if (reducedMotion.matches) return;
     const rainIcons = [icon('flower'), icon('heart'), icon('sparkle'), icon('gift'), icon('cake'), icon('flower'), icon('sparkle')];
     const rainColors = ['#f5b3df','#f7d7ec','#d9b4ff','#e7c0f0','#f3d3a2','#eab0d0','#f1c8fa'];
-    const count = innerWidth < 700 ? 36 : 62;
+    const count = innerWidth < 700 ? 18 : 28;
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < count; i++) {
       const item = document.createElement('span');

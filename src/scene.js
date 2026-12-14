@@ -4,7 +4,7 @@ export function initScene(container, reducedMotion) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true, powerPreference:'low-power' }); }
   catch { container.classList.add('scene-fallback'); return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.25));
   renderer.setClearColor(0x000000,0);
   container.appendChild(renderer.domElement);
   const scene=new THREE.Scene();
@@ -21,21 +21,31 @@ export function initScene(container, reducedMotion) {
   shape.bezierCurveTo(1.23,-.15,.22,-.77,0,-1.05);
   const geometry=new THREE.ExtrudeGeometry(shape,{depth:.38,bevelEnabled:true,bevelSegments:8,steps:1,bevelSize:.2,bevelThickness:.23,curveSegments:32});
   geometry.center();
-  const heart=new THREE.Mesh(geometry,new THREE.MeshPhysicalMaterial({color:0xb48bd9,metalness:.5,roughness:.24,clearcoat:1,clearcoatRoughness:.16}));
+  const heart=new THREE.Mesh(geometry,new THREE.MeshPhysicalMaterial({color:0xd6a091,metalness:.3,roughness:.3,clearcoat:1,clearcoatRoughness:.16}));
   heart.rotation.set(.16,-.4,-.28);heart.scale.setScalar(.75);scene.add(heart);
   const ring=new THREE.Mesh(new THREE.TorusGeometry(1.47,.007,8,100),new THREE.MeshBasicMaterial({color:0xdab9f2,transparent:true,opacity:.35}));ring.rotation.set(1.1,.4,-.4);scene.add(ring);
-  const orbitFlower = makeFlower({ petalColor: 0xd3a9e8, centerColor: 0xf1c989 });
+  const orbitFlower = makeFlower({ petalColor: 0xe8d3bd, centerColor: 0xf1c989 });
   orbitFlower.position.set(1.25, -1.05, -.2);
   orbitFlower.scale.setScalar(.48);
   scene.add(orbitFlower);
-  let frame,visible=true,pointerX=0,pointerY=0;
-  function render(t=0){heart.rotation.y=-.4+Math.sin(t*.00055)*.3+pointerX*.15;heart.rotation.x=.16+pointerY*.12;heart.position.y=Math.sin(t*.0009)*.09;orbitFlower.rotation.z=Math.sin(t*.0007)*.12;orbitFlower.rotation.y=t*.00045;orbitFlower.userData.petals?.forEach((petal,i)=>{petal.scale.y=1.3+Math.sin(t*.001+i)*.08;});renderer.render(scene,camera);if(visible&&!document.hidden&&!reducedMotion.matches)frame=requestAnimationFrame(render);}
-  function restart(){cancelAnimationFrame(frame);if(visible&&!document.hidden)render();}
-  const resize=new ResizeObserver(()=>{if(!container.clientWidth||!container.clientHeight)return;renderer.setSize(container.clientWidth,container.clientHeight,false);camera.aspect=container.clientWidth/container.clientHeight;camera.updateProjectionMatrix();render();});resize.observe(container);
+  let frame,visible=false,pointerX=0,pointerY=0,lastPaint=0;
+  function render(t=0){
+    frame=0;
+    if(!visible||document.hidden||document.body.classList.contains('modal-open'))return;
+    if(t-lastPaint>=32 || !lastPaint){
+      lastPaint=t;
+      heart.rotation.y=-.4+Math.sin(t*.00055)*.3+pointerX*.15;heart.rotation.x=.16+pointerY*.12;heart.position.y=Math.sin(t*.0009)*.09;orbitFlower.rotation.z=Math.sin(t*.0007)*.12;orbitFlower.rotation.y=t*.00045;renderer.render(scene,camera);
+    }
+    if(!reducedMotion.matches)frame=requestAnimationFrame(render);
+  }
+  function restart(){cancelAnimationFrame(frame);lastPaint=0;frame=requestAnimationFrame(render);}
+  const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;restart();});visibility.observe(container);
+  new MutationObserver(restart).observe(document.body,{attributes:true,attributeFilter:['class']});
+  const resize=new ResizeObserver(()=>{if(!container.clientWidth||!container.clientHeight)return;renderer.setSize(container.clientWidth,container.clientHeight,false);camera.aspect=container.clientWidth/container.clientHeight;camera.updateProjectionMatrix();restart();});resize.observe(container);
   document.querySelector('.hero').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||reducedMotion.matches)return;pointerX=(e.clientX/innerWidth-.5)*2;pointerY=(e.clientY/innerHeight-.5)*2;},{passive:true});
   document.addEventListener('visibilitychange',restart);reducedMotion.addEventListener('change',restart);
   renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(frame);container.classList.add('scene-fallback');renderer.domElement.style.display='none';});
-  requestAnimationFrame(() => render());
+  restart();
 }
 
 function makeFlower({ petalColor = 0xd5aeea, centerColor = 0xf0c78e } = {}) {
@@ -68,7 +78,7 @@ export function initWelcomeScene(container, reducedMotion) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' }); }
   catch { container.classList.add('scene-fallback'); return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.4));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1));
   renderer.setClearColor(0, 0);
   container.appendChild(renderer.domElement);
   const scene = new THREE.Scene();
@@ -105,14 +115,16 @@ export function initWelcomeScene(container, reducedMotion) {
     stars.add(mesh);
   }
   scene.add(stars);
-  let frame, visible = dialog?.open ?? true;
+  const dialog = container.closest('dialog');
+  let frame, visible = dialog?.open ?? true, lastPaint = 0;
   const resize = new ResizeObserver(() => { renderer.setSize(container.clientWidth, container.clientHeight, false); camera.aspect = container.clientWidth / Math.max(1, container.clientHeight); camera.updateProjectionMatrix(); });
   resize.observe(container);
-  const dialog = container.closest('dialog');
   dialog?.addEventListener('close', () => { visible = false; cancelAnimationFrame(frame); });
   dialog?.addEventListener('birthday:open', () => { visible = true; restart(); });
   function render(t = 0) {
     if (!visible || document.hidden) return;
+    if(t-lastPaint<32 && lastPaint){frame=requestAnimationFrame(render);return;}
+    lastPaint=t;
     flowers.forEach(({ object, y, phase }) => {
       object.rotation.z = Math.sin(t * .00045 + phase) * .08;
       object.rotation.y = Math.sin(t * .0006 + phase) * .18;

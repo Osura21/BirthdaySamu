@@ -1,6 +1,7 @@
 import "./style.css";
 import "./birthday.css";
 import "./revamp.css";
+import "./polish.css";
 import { initMusic } from "./music.js";
 import { initEntrance } from "./entrance.js";
 import photos from "./photos.json";
@@ -109,7 +110,7 @@ document.querySelector("#app").innerHTML = `
       <div class="hero-copy">
         <div class="eyebrow birthday-eyebrow"><span class="tiny-star">✦</span> JANUARY 07 <span class="eyebrow-divider"></span> THE WORLD GOT LUCKIER</div>
         <h1 id="hero-title">Happy birthday,<br>my beautiful<br><em>baby Samu.</em></h1>
-        <p class="hero-dedication">You’re my favourite kind, Samu.</p>
+        <p class="hero-dedication">My favourite person. My favourite story.</p>
         <p class="hero-description">A little universe of our memories, a few hidden surprises,<br class="desktop-br"> and all the love I can fit into a screen. Just for you.</p>
         <div class="hero-actions"><a class="button button-primary" href="#memories">Enter our little universe ${icon("diagonal")}</a><button class="letter-link" data-open-letter>A note for you ${icon("heart")}</button></div>
         <div class="made-with"><span class="small-line"></span> MADE WITH LOVE, BY OSURA</div>
@@ -132,18 +133,18 @@ document.querySelector("#app").innerHTML = `
     <section class="memories section" id="memories" aria-labelledby="memories-title">
       <div class="section-heading reveal"><div><div class="eyebrow">01 <span class="small-line"></span> OUR MEMORY CONSTELLATION</div><h2 id="memories-title">If moments were stars,<br><em>you’d be my whole sky.</em></h2></div><p>Some big adventures. Some beautifully ordinary days.<br>Every one of them, better with you.</p></div>
       <div class="constellation-panel reveal">
-        <div class="constellation-head"><span>${icon("sparkle")} tap a memory star</span><small>some stars hold a little secret</small></div>
+        <div class="constellation-head"><div><div class="eyebrow">A SKY FULL OF US</div><h3>Every little moment,<br><em>a reason to love you.</em></h3></div><p>Touch a photograph to travel back.<br>There’s a little love in every star.</p></div>
         <div class="constellation-sky" id="memory-constellation">
           <svg class="constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 30 31 22 50 28 67 38 91 34 84 61 60 70 72 82 35 86 22 67 42 52 10 30M31 22 42 52M67 38 60 70M50 28 42 52 60 70M84 61 72 82"/></svg>
-          ${constellationIds.map((id, i) => `<button class="memory-star" data-photo="${id}" style="--star-x:${constellationLayout[i][0]}%;--star-y:${constellationLayout[i][1]}%;--star-delay:${(i % 5) * -.6}s" aria-label="Open memory ${id}">${icon("sparkle")}<span>${String(id).padStart(2, "0")}</span></button>`).join("")}
-          ${secretMessages.map((_, i) => `<button class="wish-star wish-star-${i + 1}" data-wish-index="${i}" aria-label="Reveal a secret love message">${icon("heart")}</button>`).join("")}
+          ${constellationIds.map((id, i) => `<button class="memory-star" data-photo="${id}" style="--star-x:${constellationLayout[i][0]}%;--star-y:${constellationLayout[i][1]}%;--star-delay:${(i % 5) * -.6}s" aria-label="Open ${photoCaption(id)}">${photoTag(id)}${icon("sparkle")}</button>`).join("")}
           <div class="constellation-heart">${icon("heart")}<span>ours</span></div>
         </div>
-        <div class="secret-wish" id="secret-wish" role="status" aria-live="polite" hidden></div>
+        <div class="wish-discovery"><span>Six little secrets, just for you</span><div class="wish-stars">${secretMessages.map((_, i) => `<button class="wish-star wish-star-${i + 1}" data-wish-index="${i}" aria-pressed="false" aria-label="Reveal love note ${i + 1}">${icon("heart")}</button>`).join("")}</div></div>
+        <div class="secret-wish" id="secret-wish" role="status" aria-live="polite">Pick a heart. I left something for you.</div>
       </div>
       <div class="love-timeline reveal" aria-label="Our love timeline">
-        <div class="timeline-intro"><div class="eyebrow">A LITTLE LOVE TIMELINE</div><h3>From the first day<br><em>to your birthday.</em></h3><p>Every chapter led me back to you.</p></div>
-        <div class="timeline-track">${timelineStops.map((stop, i) => `<article class="timeline-stop" style="--timeline-delay:${i * 180}ms"><span class="timeline-dot"></span><div class="timeline-date">${stop.date}</div><div class="timeline-photo" data-photo="${stop.photo}">${photoTag(stop.photo)}<span>${icon("diagonal")}</span></div><h4>${stop.title}</h4><p>${stop.text}</p></article>`).join("")}</div>
+        <div class="timeline-intro"><div><div class="eyebrow">OUR STORY, SO FAR</div><h3>It started with you.<br><em>It’s always been you.</em></h3></div><p>From 14 March 2024 to your birthday.<br>Every chapter, a little more in love.</p></div>
+        <div class="timeline-track">${timelineStops.map((stop, i) => `<article class="timeline-stop" style="--timeline-delay:${i * 180}ms"><span class="timeline-dot"></span><div class="timeline-date">${stop.date}</div><button class="timeline-photo" data-photo="${stop.photo}" aria-label="View ${stop.title}">${photoTag(stop.photo)}<span>${icon("diagonal")}</span></button><h4>${stop.title}</h4><p>${stop.text}</p></article>`).join("")}</div>
       </div>
       <div class="memory-grid">${previewIds.map((id, i) => `<button class="memory-card reveal" data-photo="${id}" style="--card-rotation:${[-3, 2, -2, 2.5, -2, 3][i]}deg;--delay:${(i % 3) * 90}ms" aria-label="View ${photoCaption(id)}"><div class="memory-image">${photoTag(id)}<span class="photo-expand">${icon("diagonal")}</span></div><div class="memory-caption"><span>${captions[i]}</span><span class="memory-number">0${i + 1}</span></div></button>`).join("")}</div>
       <div class="gallery-invitation reveal"><div class="mini-photo-stack">${[8, 40, 57].map((id) => photoTag(id)).join("")}</div><p>There’s a whole little world in here.<span>All ${photos.length} of our moments, kept close.</span></p><button class="button button-outline" id="open-gallery">Open our memory box ${icon("grid")}</button></div>
@@ -190,6 +191,59 @@ const revealObserver = new IntersectionObserver(
 document
   .querySelectorAll(".reveal")
   .forEach((el) => revealObserver.observe(el));
+
+// Keep scrolling inexpensive: decorative loops only run in visible sections.
+const motionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) =>
+    target.classList.toggle("motion-offscreen", !isIntersecting));
+}, { rootMargin: "120px" });
+document.querySelectorAll("main > section, .love-ribbon").forEach(el => motionObserver.observe(el));
+document.addEventListener("visibilitychange", () =>
+  document.body.classList.toggle("page-hidden", document.hidden));
+
+// Animate section navigation even on browsers with native smooth scrolling disabled.
+// Wheel/touch input always takes over immediately.
+let navigationFrame = 0;
+function cancelNavigationScroll() {
+  cancelAnimationFrame(navigationFrame);
+  navigationFrame = 0;
+}
+window.addEventListener("wheel", cancelNavigationScroll, { passive: true });
+window.addEventListener("touchstart", cancelNavigationScroll, { passive: true });
+window.addEventListener("pointerdown", cancelNavigationScroll, { passive: true });
+window.addEventListener("keydown", (event) => {
+  if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", "Escape", " ", "Tab"].includes(event.key)) cancelNavigationScroll();
+});
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    cancelNavigationScroll();
+    const from = window.scrollY;
+    const to = Math.max(0, Math.min(
+      from + target.getBoundingClientRect().top - 24,
+      document.documentElement.scrollHeight - innerHeight,
+    ));
+    const duration = Math.min(1000, 550 + Math.abs(to - from) * .08);
+    let start;
+    history.pushState(null, "", link.hash);
+    function step(now) {
+      start ??= now;
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+      window.scrollTo({ top: from + (to - from) * eased, behavior: "instant" });
+      if (progress < 1) navigationFrame = requestAnimationFrame(step);
+      else {
+        navigationFrame = 0;
+        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      }
+    }
+    navigationFrame = requestAnimationFrame(step);
+  });
+});
 
 const navigationObserver = new IntersectionObserver(
   (entries) =>
@@ -291,8 +345,9 @@ const secretWish = document.getElementById("secret-wish");
 document.querySelectorAll("[data-wish-index]").forEach((star) =>
   star.addEventListener("click", () => {
     const message = secretMessages[Number(star.dataset.wishIndex)] || secretMessages[0];
-    document.querySelectorAll(".wish-star").forEach((item) => item.classList.remove("is-found"));
+    document.querySelectorAll(".wish-star").forEach((item) => { item.classList.remove("is-found"); item.setAttribute("aria-pressed", "false"); });
     star.classList.add("is-found");
+    star.setAttribute("aria-pressed", "true");
     secretWish.hidden = false;
     secretWish.classList.remove("wish-reveal");
     secretWish.innerHTML = `<span class="secret-wish-mark">${icon("heart")}</span><span>${message}</span>`;
@@ -392,6 +447,7 @@ const starCtx = starCanvas.getContext("2d");
 let stars = [];
 let sw, sh;
 let starFrame;
+let lastStarPaint = 0;
 function sizeStars() {
   sw = window.innerWidth;
   sh = window.innerHeight;
@@ -408,11 +464,14 @@ function sizeStars() {
   }));
 }
 function drawStars(t = 0) {
+  if(document.hidden || document.body.classList.contains("modal-open"))return;
+  if(t-lastStarPaint<50 && lastStarPaint){starFrame=requestAnimationFrame(drawStars);return;}
+  lastStarPaint=t;
   starCtx.clearRect(0, 0, sw, sh);
   for (const s of stars) {
     starCtx.globalAlpha =
       0.2 + (0.5 + 0.5 * Math.sin(t * 0.0005 + s.phase)) * 0.55;
-    starCtx.fillStyle = "#9d76b0";
+    starCtx.fillStyle = "#d0b995";
     starCtx.beginPath();
     starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
     starCtx.fill();
@@ -422,6 +481,10 @@ function drawStars(t = 0) {
 }
 sizeStars();
 drawStars();
+new MutationObserver(() => {
+  cancelAnimationFrame(starFrame);
+  starFrame=requestAnimationFrame(drawStars);
+}).observe(document.body,{attributes:true,attributeFilter:["class"]});
 window.addEventListener("resize", sizeStars);
 document.addEventListener("visibilitychange", () => {
   cancelAnimationFrame(starFrame);
