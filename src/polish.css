@@ -1,6 +1,6 @@
 /* Final visual system: candlelit ivory, rose and a quiet midnight sky. */
 :root {
-  --bg: #141c23;
+  --bg: #293840;
   --paper: #f4eee5;
   --text: #f6f0e7;
   --muted: #c0c2c1;
@@ -15,7 +15,7 @@ html {
   background: var(--bg);
   scroll-behavior: smooth;
   scroll-padding-top: 32px;
-  scrollbar-color: #ad8b7b #141c23;
+  scrollbar-color: #ad8b7b #293840;
 }
 body {
   background: var(--bg);
@@ -36,15 +36,15 @@ a:focus-visible {
   height: 1100px;
   background:
     radial-gradient(ellipse at 80% 25%, #b88b6430, transparent 50%),
-    linear-gradient(180deg, #18242b, transparent);
+    linear-gradient(180deg, #34464d, transparent);
 }
 #stardust {
   opacity: 0.35;
 }
 .sky-moon {
   background-color: #ead6af;
-  opacity: 0.16;
-  box-shadow: 0 0 70px #dfc99f33;
+  opacity: 0.22;
+  box-shadow: 0 0 70px #dfc99f44;
 }
 .wordmark,
 .welcome-topline .wordmark {
@@ -324,8 +324,8 @@ a:focus-visible {
   max-width: none;
   margin: 0 0 80px;
   padding: 36px;
-  background: #1a282f;
-  border: 1px solid #536064;
+  background: #35464c;
+  border: 1px solid #718083;
   border-radius: 22px;
   color: #f6f0e7;
 }
@@ -356,7 +356,7 @@ a:focus-visible {
   height: 450px;
   border: 0;
   border-radius: 0;
-  background: radial-gradient(ellipse, #c6a67612, transparent 70%);
+  background: radial-gradient(ellipse, #d7bd9722, transparent 70%);
   box-shadow: none;
   overflow: visible;
 }
@@ -416,7 +416,7 @@ a:focus-visible {
   height: 78px;
   border-color: #d5baa04d;
   color: #e7b9ab;
-  background: #1b292f;
+  background: #35464c;
   box-shadow: none;
 }
 .constellation-heart span {
@@ -647,8 +647,8 @@ a:focus-visible {
   border-radius: 14px;
 }
 .reason-front {
-  background: #223139;
-  border-color: #d8bf9b36;
+  background: #37474d;
+  border-color: #d8bf9b65;
 }
 .reason-back {
   background: #eee4d7;
@@ -780,11 +780,11 @@ dialog {
 .gallery-dialog,
 .lightbox,
 .surprise-dialog {
-  background: #1b282f;
+  background: #35464d;
   color: #f5eadc;
   border-color: #d5b79350;
   --lilac: #e3b8a8;
-  --muted: #c4beb5;
+  --muted: #e0d6c9;
 }
 .dialog-header .eyebrow,
 .surprise-dialog .eyebrow,
@@ -851,17 +851,17 @@ dialog {
 .birthday-welcome {
   background: radial-gradient(
     ellipse at 50% 40%,
-    #334147,
-    #172229 55%,
-    #111b21
+    #46585b,
+    #2e3e43 55%,
+    #26343a
   );
   color: #f7eee3;
 }
 .birthday-welcome::backdrop {
-  background: #172229;
+  background: #2e3e43;
 }
 .welcome-halo {
-  background: radial-gradient(ellipse at 50% 38%, #c9a77a12, transparent 50%);
+  background: radial-gradient(ellipse at 50% 38%, #e0bd8d20, transparent 50%);
 }
 .welcome-content {
   max-width: 780px;

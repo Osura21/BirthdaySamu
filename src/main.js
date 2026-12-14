@@ -4,8 +4,14 @@ import "./revamp.css";
 import "./polish.css";
 import { initMusic } from "./music.js";
 import { initEntrance } from "./entrance.js";
-import photos from "./photos.json";
+import photoFiles from "./photos.json";
 import { letter, reasons } from "./content.js";
+
+const photos = photoFiles.map((photo) => ({
+  ...photo,
+  src: `${import.meta.env.BASE_URL}${photo.src.replace(/^\/+/, "")}`,
+  thumb: `${import.meta.env.BASE_URL}${photo.thumb.replace(/^\/+/, "")}`,
+}));
 
 const icons = {
   sparkle:
