@@ -9,6 +9,12 @@ import { letter, reasons } from "./content.js";
 const icons = {
   sparkle:
     '<path d="m12 2 2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8Z"/>',
+  flower:
+    '<circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6" r="2.7"/><circle cx="17.2" cy="9" r="2.7"/><circle cx="15.2" cy="15.5" r="2.7"/><circle cx="8.8" cy="15.5" r="2.7"/><circle cx="6.8" cy="9" r="2.7"/><path d="M12 14v7m0 0c-2-2-4-2-5-1m5 1c2-2 4-2 5-1"/>',
+  cake:
+    '<path d="M4 11h16v9H4zM3 11h18v3H3zM7 8V5m5 3V4m5 4V5"/><path d="M7 5h0m5-1h0m5 1h0"/>',
+  gift:
+    '<path d="M4 10h16v10H4zM3 10h18v3H3zM12 10v10M12 10c-4 0-6-1-5-3s4-1 5 3Zm0 0c4 0 6-1 5-3s-4-1-5 3Z"/>',
   heart:
     '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -435,12 +441,19 @@ function celebrate() {
   confettiFrame = requestAnimationFrame(frame);
 }
 
-// The scene is loaded separately so the page and photos can appear immediately.
-import("./scene.js")
-  .then(({ initScene, initWelcomeScene }) => {
-    initScene(document.getElementById("heart-scene"), reducedMotion);
-    initWelcomeScene(document.getElementById("welcome-3d"), reducedMotion);
-  })
-  .catch(() =>
-    document.getElementById("heart-scene").classList.add("scene-fallback"),
-  );
+// Three.js is intentionally loaded after the first paint. The CSS scene is
+// already visible, so the large 3D chunk never delays Samu's greeting.
+const loadScenes = () =>
+  import("./scene.js")
+    .then(({ initScene, initWelcomeScene }) => {
+      initScene(document.getElementById("heart-scene"), reducedMotion);
+      initWelcomeScene(document.getElementById("welcome-3d"), reducedMotion);
+    })
+    .catch(() =>
+      document.getElementById("heart-scene").classList.add("scene-fallback"),
+    );
+if ("requestIdleCallback" in window) {
+  window.requestIdleCallback(loadScenes, { timeout: 2200 });
+} else {
+  window.setTimeout(loadScenes, 1200);
+}

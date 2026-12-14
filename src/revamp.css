@@ -151,12 +151,102 @@ footer > span:nth-child(2) { color: #aa96b5; font-size: 19px; }
 .welcome-title-middle { color: #d4b3e5; font-size: clamp(48px,5vw,76px); }
 #welcome-title > .welcome-name { color: #c69bdd; font-size: clamp(106px,10vw,150px); text-shadow: 0 12px 35px #8e5aab40; }
 .name-heart { color: #f0c4eb; }
-.welcome-emojis { font-size: 26px; }
+.welcome-emojis { display: flex; justify-content: center; align-items: center; gap: 20px; font-size: 26px; }
+.welcome-emojis .icon { width: 25px; height: 25px; color: #f0b7df; stroke-width: 1.25; filter: drop-shadow(0 0 8px #d68bd966); }
+.welcome-emojis > span { display: inline-flex; transform: translateY(-3px); }
+.welcome-emojis > span .icon { color: #f4d7ec; }
 .welcome-message { color: #c8b5ce; font-size: 13px; }
 .welcome-enter { background: linear-gradient(110deg,#d8b4ed,#9d6bc1); color: #24132f; border-color: #e9cdf9; min-height: 58px; font-size: 12px; box-shadow: 0 12px 35px #8e5baa51; }
 .welcome-signature { color: #d0aee0; font-size: 34px; }
 .welcome-music-hint { color: #ae91bd; font-size: 9px; }
 .welcome-bottom { color: #9e82ae; font-size: 7px; }
+.love-story {
+  position: fixed;
+  left: 50%;
+  bottom: 10px;
+  width: min(520px, 58vw);
+  height: 172px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 12px;
+  filter: drop-shadow(0 12px 20px #07020d66);
+}
+.love-story.story-play { opacity: .98; translate: -50% 0; transition: opacity .7s ease, translate .7s ease; }
+.story-ground {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #cda4ec35, transparent 70%);
+  border-bottom: 1px solid #d7b5ee55;
+}
+.story-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  color: #d0b7dc;
+  text-align: center;
+  font: 9px/1.2 var(--sans);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: .72;
+}
+.story-star { position: absolute; color: #f1c8f4; font-family: Georgia, serif; animation: story-twinkle 2.8s ease-in-out infinite; }
+.story-star-one { left: 18%; top: 30px; font-size: 21px; }
+.story-star-two { right: 18%; top: 50px; font-size: 27px; animation-delay: -1.2s; }
+.story-person { position: absolute; bottom: 28px; width: 58px; height: 126px; transform-origin: 50% 100%; }
+.story-boy { left: 23%; animation: story-boy-arrive 11s ease-in-out infinite; }
+.story-girl { right: 23%; animation: story-girl-arrive 11s ease-in-out infinite; }
+.story-head { position: absolute; z-index: 2; left: 15px; top: 2px; width: 29px; height: 31px; border-radius: 48% 48% 45% 45%; background: linear-gradient(135deg,#f7d6c0,#ba7d79); box-shadow: inset -4px -2px 0 #9b5d6840; }
+.story-hair { position: absolute; z-index: 3; left: 12px; top: -3px; width: 35px; height: 21px; border-radius: 55% 55% 35% 35%; background: #24152f; transform: rotate(-7deg); }
+.story-body { position: absolute; z-index: 1; left: 9px; top: 31px; width: 40px; height: 52px; border-radius: 18px 18px 9px 9px; background: linear-gradient(135deg,#9b6bc0,#56316f); box-shadow: inset -5px -4px 0 #2e174355; }
+.story-arm { position: absolute; z-index: 0; top: 37px; width: 10px; height: 45px; border-radius: 10px; background: linear-gradient(#ca8a8c,#8e555f); transform-origin: 50% 6px; }
+.story-arm-far { left: 5px; transform: rotate(18deg); opacity: .82; }
+.story-arm-near { right: 2px; transform: rotate(-28deg); }
+.story-leg { position: absolute; z-index: 0; top: 77px; width: 12px; height: 48px; border-radius: 9px 9px 5px 5px; background: #2d1a46; transform-origin: 50% 5px; }
+.story-leg-near { left: 15px; animation: story-step .75s ease-in-out infinite alternate; }
+.story-leg-far { right: 14px; animation: story-step .75s ease-in-out -.35s infinite alternate; }
+.story-boy .story-body { background: linear-gradient(135deg,#ac7bd0,#603a82); }
+.story-boy .story-arm-near { animation: story-offer-arm 11s ease-in-out infinite; }
+.story-girl .story-head { background: linear-gradient(135deg,#f8dbc5,#b87876); }
+.story-girl .story-hair { left: 8px; top: -6px; width: 43px; height: 52px; border-radius: 52% 52% 45% 45%; background: linear-gradient(120deg,#3b1e3c,#171022); z-index: 1; }
+.story-girl .story-body { left: 7px; width: 44px; background: linear-gradient(135deg,#e7aeca,#9e5f9f); border-radius: 20px 20px 11px 11px; }
+.story-girl .story-arm-near { animation: story-receive-arm 11s ease-in-out infinite; }
+.story-girl .story-arm-far { transform: rotate(25deg); }
+.story-girl .story-leg { background: #5b356d; }
+.story-bouquet { position: absolute; z-index: 4; left: 30%; bottom: 67px; width: 64px; height: 69px; opacity: 0; transform-origin: 50% 100%; animation: story-bouquet-pass 11s ease-in-out infinite; }
+.story-bouquet-wrap { position: absolute; z-index: 3; left: 13px; bottom: 0; width: 38px; height: 28px; border-radius: 5px 5px 13px 13px; background: linear-gradient(135deg,#e7b9d2,#8f4b81); border: 1px solid #ffd8ed99; transform: rotate(-5deg); box-shadow: inset 0 -5px 0 #5c295b44; }
+.story-bouquet-wrap::after { content: ''; position: absolute; left: 16px; top: -4px; width: 5px; height: 34px; background: #f4c8dfaa; }
+.story-stem { position: absolute; z-index: 1; bottom: 19px; left: 29px; width: 3px; height: 43px; border-radius: 3px; background: linear-gradient(#6f9d74,#345d4d); transform-origin: 50% 100%; }
+.stem-a { rotate: -24deg; height: 42px; }
+.stem-b { rotate: -8deg; height: 49px; }
+.stem-c { rotate: 13deg; height: 47px; }
+.stem-d { rotate: 27deg; height: 39px; }
+.story-rose { position: absolute; z-index: 3; width: 27px; height: 27px; border-radius: 50%; background: radial-gradient(circle at 35% 28%,#ffe4ef 0 10%,transparent 11%),radial-gradient(circle at 35% 40%,#ff94bb 0 24%,#e64e8d 44%,#a3165b 72%,#5f1747 100%); border: 1px solid #ffd9eeaa; box-shadow: 0 0 10px #f28bbd99, inset -3px -3px 0 #70144455; animation: story-rose-bob 1.8s ease-in-out infinite alternate; }
+.story-rose::before { content: ''; position: absolute; inset: 5px; border: 2px dotted #ffd5ebcc; border-radius: 48% 55% 50% 45%; rotate: 22deg; }
+.story-rose::after { content: ''; position: absolute; left: 8px; bottom: -6px; width: 10px; height: 9px; background: #65a374; clip-path: polygon(50% 0,100% 100%,0 100%); rotate: 18deg; }
+.rose-a { left: 3px; top: 20px; }
+.rose-b { left: 19px; top: 3px; width: 31px; height: 31px; animation-delay: -.5s; }
+.rose-c { right: 0; top: 17px; animation-delay: -.9s; }
+.rose-d { left: 27px; top: 22px; width: 24px; height: 24px; animation-delay: -.2s; }
+.story-bouquet-ribbon { position: absolute; z-index: 4; left: 29px; bottom: -3px; width: 8px; height: 27px; background: #f3bfd8; transform: rotate(5deg); }
+.story-heart { position: absolute; z-index: 5; color: #f4b9e7; font-family: Georgia, serif; opacity: 0; animation: story-heart-pop 11s ease-in-out infinite; }
+.story-heart-one { left: 51%; top: 42px; font-size: 19px; }
+.story-heart-two { left: 57%; top: 63px; font-size: 14px; animation-delay: -.2s; }
+.story-heart-three { left: 45%; top: 70px; font-size: 12px; animation-delay: -.5s; }
+@keyframes story-boy-arrive { 0%,5% { transform: translateX(-125px) translateY(8px); } 28% { transform: translateX(-20px) translateY(0); } 38%,100% { transform: translateX(0) translateY(0); } }
+@keyframes story-girl-arrive { 0%,12% { transform: translateX(125px) translateY(8px); } 34% { transform: translateX(20px) translateY(0); } 45%,100% { transform: translateX(0) translateY(0); } }
+@keyframes story-bouquet-pass { 0%,27% { opacity: 0; transform: translateX(-27px) translateY(4px) scale(.72) rotate(-8deg); } 35% { opacity: 1; transform: translateX(-6px) translateY(0) scale(.86) rotate(-3deg); } 57% { opacity: 1; transform: translateX(43px) translateY(-15px) scale(1) rotate(5deg); } 68%,90% { opacity: 1; transform: translateX(83px) translateY(-5px) scale(1) rotate(0); } 100% { opacity: 0; transform: translateX(92px) translateY(-12px) scale(.86); } }
+@keyframes story-offer-arm { 0%,34% { transform: rotate(-28deg); } 45%,74% { transform: rotate(-68deg); } 84%,100% { transform: rotate(-28deg); } }
+@keyframes story-receive-arm { 0%,48% { transform: rotate(-28deg); } 59%,78% { transform: rotate(-80deg); } 88%,100% { transform: rotate(-28deg); } }
+@keyframes story-step { from { rotate: -8deg; } to { rotate: 8deg; } }
+@keyframes story-rose-bob { from { translate: 0 0; rotate: -4deg; } to { translate: 0 -4px; rotate: 5deg; } }
+@keyframes story-heart-pop { 0%,55% { opacity: 0; scale: .4; } 65% { opacity: 1; scale: 1.15; } 80%,100% { opacity: 0; scale: .8; translate: 0 -28px; } }
+@keyframes story-twinkle { 0%,100% { opacity: .35; scale: .8; } 50% { opacity: 1; scale: 1.2; } }
 .welcome-bouquet { opacity: .95; }
 .welcome-bouquet { animation: bouquet-sway 5s ease-in-out infinite; }
 .bouquet-right { animation-delay: -3.5s; }
@@ -243,4 +333,25 @@ footer > span:nth-child(2) { color: #aa96b5; font-size: 19px; }
   .photo-front { animation: float-front 8s ease-in-out infinite !important; }
   .gift-teaser { animation: gift-float 5s ease-in-out infinite !important; }
   .love-ribbon > div { animation: ribbon-scroll 50s linear infinite !important; }
+}
+@media (max-width: 700px) {
+  .love-story { width: 350px; height: 145px; bottom: 4px; scale: .86; }
+  .story-caption { font-size: 7px; letter-spacing: 1.5px; }
+  .story-boy { left: 19%; }
+  .story-girl { right: 19%; }
+}
+@media (max-height: 740px) and (max-width: 700px) {
+  .love-story { scale: .68; bottom: -2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the requested birthday story alive even if the OS flag is broad. */
+  .love-story.story-play .story-boy { animation: story-boy-arrive 11s ease-in-out infinite !important; }
+  .love-story.story-play .story-girl { animation: story-girl-arrive 11s ease-in-out infinite !important; }
+  .love-story.story-play .story-bouquet { animation: story-bouquet-pass 11s ease-in-out infinite !important; }
+  .love-story.story-play .story-arm-near { animation: story-offer-arm 11s ease-in-out infinite !important; }
+  .story-girl .story-arm-near { animation-name: story-receive-arm !important; }
+  .story-leg { animation: story-step .75s ease-in-out infinite alternate !important; }
+  .story-rose { animation: story-rose-bob 1.8s ease-in-out infinite alternate !important; }
+  .story-heart { animation: story-heart-pop 11s ease-in-out infinite !important; }
+  .story-star { animation: story-twinkle 2.8s ease-in-out infinite !important; }
 }

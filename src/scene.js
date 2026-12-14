@@ -105,7 +105,7 @@ export function initWelcomeScene(container, reducedMotion) {
     stars.add(mesh);
   }
   scene.add(stars);
-  let frame, visible = true;
+  let frame, visible = dialog?.open ?? true;
   const resize = new ResizeObserver(() => { renderer.setSize(container.clientWidth, container.clientHeight, false); camera.aspect = container.clientWidth / Math.max(1, container.clientHeight); camera.updateProjectionMatrix(); });
   resize.observe(container);
   const dialog = container.closest('dialog');

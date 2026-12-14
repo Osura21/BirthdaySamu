@@ -127,8 +127,10 @@ footer > span:nth-child(3) { color: #9c87a7; }
 .welcome-portrait > img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border: 6px solid #fff; border-radius: 75px 75px 50px 50px; transform: rotate(-6deg); box-shadow: 0 10px 30px #9a6da323,0 0 0 1px #d1badb5c; }
 .portrait-halo { position: absolute; inset: -13px; border: 1px solid #cbb8d34f; border-radius: 50%; transform: rotate(18deg); }
 .portrait-halo:after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid #d6bfdf2f; }
-.portrait-flower { position: absolute; bottom: -10px; right: -16px; font-size: 39px; transform: rotate(14deg); filter: drop-shadow(0 4px 6px #967c9d17); animation: little-float 6s ease-in-out infinite; }
-.portrait-heart { position: absolute; left: -30px; top: 30px; font-size: 27px; transform: rotate(-16deg); filter: drop-shadow(0 3px 5px #b9a6bf33); }
+.portrait-flower { position: absolute; bottom: -10px; right: -16px; width: 39px; height: 39px; transform: rotate(14deg); filter: drop-shadow(0 4px 6px #967c9d17); animation: little-float 6s ease-in-out infinite; }
+.portrait-flower .icon { width: 100%; height: 100%; color: #ef9fc9; stroke-width: 1.1; }
+.portrait-heart { position: absolute; left: -30px; top: 30px; width: 27px; height: 27px; transform: rotate(-16deg); filter: drop-shadow(0 3px 5px #b9a6bf33); }
+.portrait-heart .icon { width: 100%; height: 100%; color: #f5c5e5; fill: #f5c5e544; }
 .portrait-sparkle { position: absolute; right: -31px; top: 1px; font-size: 32px; color: #b28dc0; }
 #welcome-title { font-family: var(--serif); font-weight: 400; line-height: 1; margin: 0; letter-spacing: -1.8px; }
 #welcome-title > span { display: block; }
@@ -159,7 +161,8 @@ footer > span:nth-child(3) { color: #9c87a7; }
 .bloom-leaf { position: absolute; z-index: -1; width: 30%; height: 56%; left: 16%; top: 46%; border-radius: 100% 0 100% 0; background: linear-gradient(25deg,#b6c0a7,#d5ddc9); transform: rotate(-40deg); }
 .leaf-two { left: 65%; top: 40%; transform: rotate(25deg); background: linear-gradient(25deg,#c5cfba,#e0e5d7); }
 .welcome-rain { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
-.welcome-rain > span { position: absolute; top: -50px; left: var(--rain-x); font-family: 'Segoe UI Emoji','Apple Color Emoji',sans-serif; font-size: var(--rain-size); line-height: 1.4; opacity: 0; animation: birthday-rain var(--rain-duration) linear var(--rain-delay) both; will-change: transform; filter: drop-shadow(0 2px 5px #b6a0be16); }
+.welcome-rain > span { position: absolute; top: -50px; left: var(--rain-x); width: var(--rain-size); height: var(--rain-size); color: var(--rain-color,#efb9e5); opacity: 0; animation: birthday-rain var(--rain-duration) linear var(--rain-delay) both; will-change: transform; filter: drop-shadow(0 2px 5px #b6a0be16); }
+.welcome-rain > span .icon { width: 100%; height: 100%; stroke-width: 1.5; }
 #welcome-fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .birthday-welcome.welcome-leaving { animation: welcome-away .65s var(--ease) both; pointer-events: none; }
 @keyframes flower-bloom { 0% { transform: scale(0) rotate(-40deg); opacity: 0; } 65% { opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }

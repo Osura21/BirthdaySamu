@@ -15,19 +15,37 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
     ${bouquet('left')}${bouquet('right')}
     <div class="welcome-content">
       <div class="welcome-eyebrow"><span>✧</span> JANUARY 07 · YOUR DAY, MY LOVE <span>✧</span></div>
-      <div class="welcome-portrait"><div class="portrait-halo"></div><img src="${photo.src}" alt="Beautiful Samu in the seaside sunshine" width="${photo.width}" height="${photo.height}" fetchpriority="high"><span class="portrait-flower" aria-hidden="true">🌸</span><span class="portrait-heart" aria-hidden="true">🤍</span><span class="portrait-sparkle" aria-hidden="true">✧</span></div>
+      <div class="welcome-portrait"><div class="portrait-halo"></div><img src="${photo.src}" alt="Beautiful Samu in the seaside sunshine" width="${photo.width}" height="${photo.height}" fetchpriority="high"><span class="portrait-flower" aria-hidden="true">${icon('flower')}</span><span class="portrait-heart" aria-hidden="true">${icon('heart')}</span><span class="portrait-sparkle" aria-hidden="true">✧</span></div>
       <h1 id="welcome-title" tabindex="-1"><span class="welcome-title-top">Happy birthday</span><span class="welcome-title-middle">my beautiful baby</span><span class="welcome-name">samuuuu<span class="name-heart" aria-hidden="true">♡</span></span></h1>
-      <div class="welcome-emojis" aria-hidden="true">🥹 <span>🤍</span> 🌷 <span>✨</span> 🎂</div>
+      <div class="welcome-emojis" aria-hidden="true">${icon('flower')}<span>${icon('heart')}</span>${icon('flower')}<span>${icon('sparkle')}</span>${icon('cake')}</div>
       <p class="welcome-message">The clock strikes twelve. And all my wishes are for you.<br>Here’s a little world I made with all my love.</p>
       <button class="button welcome-enter" id="enter-birthday">Come in, birthday girl ${icon('arrow')}</button>
       <span class="welcome-signature">Forever your Osura <span>♡</span></span>
       <span class="welcome-music-hint" data-music-hint>Touch anywhere for a little music ♫</span>
+    </div>
+    <div class="love-story" aria-hidden="true">
+      <span class="story-caption">one little bouquet, a lifetime of love</span>
+      <span class="story-star story-star-one">✦</span><span class="story-star story-star-two">✧</span>
+      <span class="story-ground"></span>
+      <div class="story-person story-boy">
+        <span class="story-head"></span><span class="story-hair"></span><span class="story-body"></span>
+        <span class="story-arm story-arm-near"></span><span class="story-arm story-arm-far"></span>
+        <span class="story-leg story-leg-near"></span><span class="story-leg story-leg-far"></span>
+      </div>
+      <div class="story-person story-girl">
+        <span class="story-head"></span><span class="story-hair"></span><span class="story-body"></span>
+        <span class="story-arm story-arm-near"></span><span class="story-arm story-arm-far"></span>
+        <span class="story-leg story-leg-near"></span><span class="story-leg story-leg-far"></span>
+      </div>
+      <div class="story-bouquet"><span class="story-bouquet-wrap"></span><span class="story-stem stem-a"></span><span class="story-stem stem-b"></span><span class="story-stem stem-c"></span><span class="story-stem stem-d"></span><span class="story-rose rose-a"></span><span class="story-rose rose-b"></span><span class="story-rose rose-c"></span><span class="story-rose rose-d"></span><span class="story-bouquet-ribbon"></span></div>
+      <span class="story-heart story-heart-one">♥</span><span class="story-heart story-heart-two">♥</span><span class="story-heart story-heart-three">♥</span>
     </div>
     <div class="welcome-rain" aria-hidden="true"></div>
     <div class="welcome-bottom" aria-hidden="true">A LITTLE MIDNIGHT MAGIC, JUST FOR YOU</div>
   `;
   document.body.append(dialog);
   const rain = dialog.querySelector('.welcome-rain');
+  const loveStory = dialog.querySelector('.love-story');
   const canvas = dialog.querySelector('canvas');
   const context = canvas.getContext('2d');
   let frame, started = 0, closingTimer, previousFrame = 0, returnFocus;
@@ -86,13 +104,14 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
     rain.replaceChildren();
     resize();
     if (reducedMotion.matches) return;
-    const emojis = ['🌸','🤍','💖','🌷','✨','🌸','🦋','🤍','🎉','💕','🌼'];
+    const rainIcons = [icon('flower'), icon('heart'), icon('sparkle'), icon('gift'), icon('cake'), icon('flower'), icon('sparkle')];
+    const rainColors = ['#f5b3df','#f7d7ec','#d9b4ff','#e7c0f0','#f3d3a2','#eab0d0','#f1c8fa'];
     const count = innerWidth < 700 ? 36 : 62;
     const fragment = document.createDocumentFragment();
     for (let i = 0; i < count; i++) {
       const item = document.createElement('span');
-      item.textContent = emojis[i % emojis.length];
-      item.style.cssText = `--rain-x:${Math.random()*100}%;--rain-delay:${i<12?-Math.random()*6:Math.random()*8}s;--rain-duration:${7+Math.random()*5}s;--rain-size:${16+Math.random()*15}px;--rain-drift:${(Math.random()-.5)*180}px;--rain-spin:${(Math.random()-.5)*160}deg;`;
+      item.innerHTML = rainIcons[i % rainIcons.length];
+      item.style.cssText = `--rain-x:${Math.random()*100}%;--rain-delay:${i<12?-Math.random()*6:Math.random()*8}s;--rain-duration:${7+Math.random()*5}s;--rain-size:${16+Math.random()*15}px;--rain-drift:${(Math.random()-.5)*180}px;--rain-spin:${(Math.random()-.5)*160}deg;--rain-color:${rainColors[i % rainColors.length]};`;
       fragment.append(item);
     }
     rain.append(fragment);
@@ -106,6 +125,9 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
     document.body.classList.add('modal-open');
     dialog.showModal();
     dialog.dispatchEvent(new Event('birthday:open'));
+    loveStory.classList.remove('story-play');
+    void loveStory.offsetWidth;
+    loveStory.classList.add('story-play');
     returnFocus = document.getElementById(fromReplay ? 'replay-entrance' : 'hero-title');
     document.getElementById('welcome-title').focus({preventScroll:true});
     music.sync();
@@ -120,6 +142,7 @@ export function initEntrance({ photo, icon, reducedMotion, music }) {
   dialog.addEventListener('cancel',event=>{event.preventDefault();enter();});
   dialog.addEventListener('close',()=>{
     cancelAnimationFrame(frame);rain.replaceChildren();particles=[];context.clearRect(0,0,width,height);
+    loveStory.classList.remove('story-play');
     if (!document.querySelector('dialog[open]')) document.body.classList.remove('modal-open');
     returnFocus.setAttribute('tabindex', '-1');
     returnFocus.focus({preventScroll:true});
