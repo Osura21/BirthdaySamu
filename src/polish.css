@@ -1545,10 +1545,10 @@ body.page-hidden *::after {
   animation-play-state: paused !important;
 }
 
-/* Reference palette: bright white, lavender haze, vivid violet, ink navy. */
+/* Reference palette: layered lavender, vivid violet, dark plum and pearl white. */
 :root {
-  --bg: #fffdfd;
-  --paper: #ffffff;
+  --bg: #eee0fb;
+  --paper: #f8f1ff;
   --text: #17182b;
   --muted: #62657a;
   --lilac: #a34be4;
@@ -1562,7 +1562,7 @@ body.page-hidden *::after {
 html,
 body,
 #app {
-  background-color: #fffdfd;
+  background-color: #eee0fb;
   color: var(--text);
 }
 
@@ -1575,7 +1575,7 @@ body {
     radial-gradient(ellipse at 50% 22%, #f2e4ff 0, transparent 35%),
     radial-gradient(ellipse at 4% 48%, #ffe9df 0, transparent 28%),
     radial-gradient(ellipse at 98% 70%, #f4e5ff 0, transparent 32%),
-    #fffdfd;
+    #eee0fb;
   color: #17182b;
 }
 
@@ -1594,7 +1594,7 @@ a:focus-visible {
     radial-gradient(ellipse at 50% 10%, #e9d5ff80, transparent 43%),
     radial-gradient(ellipse at 5% 42%, #ffe3d466, transparent 36%),
     radial-gradient(ellipse at 95% 65%, #ead6ff70, transparent 38%),
-    linear-gradient(180deg, #fff 0%, #fffafd 52%, #fff 100%);
+    linear-gradient(180deg, #fff 0%, #e8d5fb 52%, #fff 100%);
 }
 
 .sky-moon {
@@ -1604,7 +1604,7 @@ a:focus-visible {
 }
 
 .site-header {
-  background: #ffffffc9;
+  background: #f8f1ffc9;
   border-color: #eee4f4;
   box-shadow: 0 8px 30px #40215b08;
   backdrop-filter: blur(16px);
@@ -1716,7 +1716,7 @@ footer > span:nth-child(3) {
 .button-outline,
 .sound-button,
 .welcome-topline .sound-button {
-  background: #ffffffc9;
+  background: #f8f1ffc9;
   border-color: #d9b9f0;
   color: #623482;
 }
@@ -1735,7 +1735,7 @@ footer > span:nth-child(3) {
 }
 
 .love-ribbon {
-  background: linear-gradient(90deg, #f7efff, #fff2f7, #f5edff);
+  background: linear-gradient(90deg, #e8d4fa, #e6c9f4, #ddc2f4);
   border-block: 1px solid #eee1f6;
   color: #8246a7;
 }
@@ -1765,8 +1765,8 @@ footer > span:nth-child(3) {
 .surprise-section,
 .closing-note {
   background:
-    radial-gradient(ellipse at 8% 0%, #f0e2ffb5, transparent 54%),
-    linear-gradient(135deg, #fff 0%, #fffafd 60%, #fff7fb 100%);
+    radial-gradient(ellipse at 8% 0%, #d9b7f5cc, transparent 54%),
+    linear-gradient(135deg, #fff 0%, #e8d5fb 60%, #e2c9f4 100%);
   border-color: #e8d9f1;
   box-shadow: 0 22px 70px #58356d0c;
 }
@@ -1795,7 +1795,7 @@ footer > span:nth-child(3) {
 
 .memory-star,
 .wish-star {
-  background: #ffffffeb;
+  background: #f8f1ffeb;
   border-color: #d7b6ee;
   box-shadow: 0 8px 22px #75449a12;
   color: #9142c4;
@@ -1844,7 +1844,7 @@ footer > span:nth-child(3) {
 }
 
 .reason-front {
-  background: linear-gradient(145deg, #fff 5%, #f7efff 100%);
+  background: linear-gradient(145deg, #fff 5%, #e8d4fa 100%);
 }
 
 .reason-back {
@@ -1874,7 +1874,7 @@ footer > span:nth-child(3) {
 }
 
 footer {
-  background: #fbf7fd;
+  background: #dfc9f2;
   border-color: #e9def1;
   color: #17182b;
 }
@@ -1893,7 +1893,7 @@ footer .wordmark {
 .surprise-dialog {
   background:
     radial-gradient(ellipse at 50% 0%, #f0e1ff 0, transparent 55%),
-    #fffdfd;
+    #eee0fb;
   border-color: #e8d9f1;
   color: #17182b;
   box-shadow: 0 28px 90px #27133e30;
@@ -1922,7 +1922,7 @@ footer .wordmark {
   background:
     radial-gradient(ellipse at 50% 44%, #ecd9ff 0%, #f7edff 38%, transparent 72%),
     radial-gradient(ellipse at 50% 100%, #ffe8e3 0%, transparent 48%),
-    #fffdfd;
+    #eee0fb;
   color: #17182b;
 }
 
@@ -2076,4 +2076,220 @@ footer .wordmark {
 .bloom-pink {
   --petal-light: #fff4fb;
   --petal-dark: #e3a8db;
+}
+
+/* Dark feature sections give the lavender surfaces room to breathe. */
+.memories {
+  background: linear-gradient(155deg, #ead8fc, #f2e8fd 45%, #dfc7f4);
+}
+.hero,
+.birthday-welcome,
+.constellation-panel,
+.letter-section,
+.surprise-section {
+  --text: #fcf8ff;
+  --muted: #d9c6ed;
+  --lilac: #d2a5ff;
+  --line: #d2a5ff38;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 82% 10%, #a34ce760, transparent 55%),
+    radial-gradient(ellipse at 10% 95%, #7441cc66, transparent 50%),
+    linear-gradient(135deg, #190e2b, #36204f 55%, #241133);
+  border-color: #bc88e950;
+  box-shadow: 0 24px 60px #29123c24, inset 0 1px 0 #ffffff18;
+}
+.hero {
+  max-width: 1400px;
+  border-radius: 32px;
+  margin: 12px auto 48px;
+  isolation: isolate;
+}
+.hero-glow {
+  background: radial-gradient(ellipse at 70% 40%, #bf69f23d, transparent 65%);
+}
+.hero h1,
+.welcome-title-top,
+.constellation-head h3,
+.letter-copy h2,
+.surprise-section h2 {
+  color: #fffaff;
+}
+.hero h1 em,
+.constellation-head h3 em,
+.letter-copy h2 em,
+.surprise-section h2 em {
+  background-image: linear-gradient(105deg, #f0d5ff, #c790ff 65%, #e7b6f7);
+  color: transparent;
+}
+.hero .eyebrow,
+.hero .art-star,
+.hero .hero-handwriting,
+.hero .letter-link,
+.hero .made-with,
+.hero .replay-entrance,
+.hero .hero-bottom,
+.hero .hero-bottom a,
+.constellation-head .eyebrow,
+.letter-section .eyebrow,
+.letter-section .envelope-note,
+.letter-section .letter-postscript,
+.surprise-section .eyebrow,
+.surprise-section .surprise-footnote {
+  color: #dab6f5;
+}
+.hero .hero-dedication,
+.hero .hero-description,
+.constellation-head p,
+.letter-copy > p,
+.surprise-section p {
+  color: #dfd0ec;
+}
+.hero .orbit {
+  border-color: #d9a4ff38;
+}
+.hero .floating-photo {
+  background: #f8f0ff;
+  box-shadow: 0 16px 40px #10031f66;
+}
+.hero .birthday-seal {
+  background: linear-gradient(145deg, #a855e6, #67309b);
+  border-color: #e0b9ff80;
+}
+.hero .birthday-seal span,
+.hero .birthday-seal .icon {
+  color: #fff;
+}
+.button-primary,
+.welcome-enter {
+  background: linear-gradient(110deg, #9b3ed7, #7532bd 65%, #9d43c5);
+  color: #fff;
+  border-color: #ca91f2;
+  box-shadow: 0 10px 28px #7331ae35, inset 0 1px 0 #ffffff30;
+}
+.button-primary:hover,
+.welcome-enter:hover {
+  background: linear-gradient(110deg, #ad52e8, #8b43d0 65%, #b059d7);
+}
+.constellation-sky {
+  background: radial-gradient(ellipse, #8d40bc30, #29183f55 65%, transparent);
+}
+.constellation-lines {
+  stroke: #d9a8ff85;
+}
+.constellation-heart {
+  background: linear-gradient(145deg, #69408f, #3d2256);
+  color: #e7c4ff;
+  border-color: #e0b5ff50;
+}
+.constellation-heart span,
+.wish-discovery > span,
+.constellation-panel .secret-wish,
+.constellation-panel .secret-wish-mark .icon,
+.constellation-panel .memory-star > .icon {
+  color: #edcfff;
+}
+.wish-discovery {
+  border-color: #dcafff30;
+}
+.constellation-panel .wish-star {
+  background: #d4a7ff15;
+  border-color: #d4a7ff60;
+  color: #e6bfff;
+}
+.constellation-panel .wish-star:hover,
+.constellation-panel .wish-star.is-found {
+  background: #cc95f7;
+  color: #2d1047;
+}
+.love-timeline {
+  background: transparent;
+  box-shadow: none;
+}
+.reason-front {
+  background: linear-gradient(145deg, #f7edff, #d8b9ee);
+  border-color: #b883da66;
+  box-shadow: inset 0 1px 0 #fff9, 0 12px 30px #612d8812;
+}
+.reason-symbol,
+.reason-index {
+  color: #7932a7;
+}
+.reason-symbol {
+  background: #bc85df25;
+}
+.reason-back {
+  background: linear-gradient(135deg, #512578, #7f38b1 60%, #5e2987);
+}
+.letter-section .button-outline {
+  color: #fff;
+  border-color: #c997ed80;
+  background: #e6c5ff15;
+}
+.surprise-section {
+  border-radius: 28px;
+}
+.birthday-welcome {
+  background:
+    radial-gradient(ellipse at 50% 38%, #a15add50, transparent 58%),
+    radial-gradient(ellipse at 4% 95%, #b77cf03b, transparent 42%),
+    linear-gradient(135deg, #1c102c, #42265d 55%, #241336);
+}
+.birthday-welcome .wordmark,
+.birthday-welcome .welcome-signature {
+  color: #fff5ff;
+}
+.welcome-title-middle,
+#welcome-title > .welcome-name {
+  color: #d9adff;
+}
+.welcome-halo {
+  background: radial-gradient(ellipse, #bc85f026, transparent 65%);
+}
+.birthday-welcome .welcome-message,
+.birthday-welcome .welcome-eyebrow,
+.birthday-welcome .welcome-music-hint,
+.birthday-welcome .welcome-bottom,
+.birthday-welcome .story-caption {
+  color: #dfc7ef;
+}
+.birthday-welcome .sound-button {
+  background: #ffffff0a;
+  color: #f6e9ff;
+  border-color: #c393e650;
+}
+.birthday-welcome .welcome-emojis .icon,
+.birthday-welcome .wordmark > .icon {
+  color: #d6a8fb;
+}
+.birthday-welcome .welcome-portrait {
+  box-shadow: none;
+}
+.birthday-welcome .welcome-portrait > img {
+  box-shadow: 0 0 0 7px #c994f233, 0 18px 50px #12051f55;
+}
+.gallery-dialog,
+.lightbox,
+.surprise-dialog {
+  --lilac: #8b36c4;
+  --muted: #665276;
+}
+.center-heading > p {
+  color: #62516f;
+}
+.site-header {
+  background: #ead9f9c9;
+  box-shadow: none;
+}
+.closing-note {
+  background: linear-gradient(135deg, #e5ccf7, #f1e5fb 50%, #d8b9f0);
+}
+@media (max-width: 720px) {
+  .hero {
+    border-radius: 0 0 28px 28px;
+    margin-top: 0;
+  }
+  .surprise-section {
+    border-radius: 22px;
+  }
 }
