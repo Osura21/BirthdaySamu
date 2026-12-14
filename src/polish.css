@@ -1998,6 +1998,11 @@ footer .wordmark {
   text-shadow: 8px 10px 0 #ce8be5, -2px -2px 0 #f4dafb;
 }
 
+#magic-cursor {
+  z-index: 40;
+  mix-blend-mode: normal;
+}
+
 .constellation-head h3 {
   color: #24233a;
 }

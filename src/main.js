@@ -488,7 +488,9 @@ function addMagicTrail(x, y, burst = false) {
       life: 1,
       size: (burst ? 4 : 2.8) + Math.random() * 2.5,
       type: (i + magicParticles.length) % 3,
-      color: ["#f0b8df", "#d4b2fa", "#f0d2a9"][Math.floor(Math.random() * 3)],
+      // Deep violet keeps the trail readable over both the lavender page and
+      // the dark plum hero. The soft halo is added while drawing below.
+      color: ["#55227f", "#6f2e9d", "#8c3eb3"][Math.floor(Math.random() * 3)],
     });
   }
   magicParticles = magicParticles.slice(-70);
@@ -500,6 +502,7 @@ function drawMagicHeart(x, y, size) {
   magicCtx.bezierCurveTo(x - size * .9, y - size * .2, x - size * .55, y - size, x, y - size * .35);
   magicCtx.bezierCurveTo(x + size * .55, y - size, x + size * .9, y - size * .2, x, y + size * .35);
   magicCtx.fill();
+  magicCtx.stroke();
 }
 function drawMagicRose(x, y, size) {
   for (let i = 0; i < 5; i++) {
@@ -507,10 +510,12 @@ function drawMagicRose(x, y, size) {
     magicCtx.beginPath();
     magicCtx.arc(x + Math.cos(a) * size * .34, y + Math.sin(a) * size * .34, size * .32, 0, Math.PI * 2);
     magicCtx.fill();
+    magicCtx.stroke();
   }
   magicCtx.beginPath();
   magicCtx.arc(x, y, size * .2, 0, Math.PI * 2);
   magicCtx.fill();
+  magicCtx.stroke();
 }
 function drawMagicTrail(now = 0) {
   magicCtx.clearRect(0, 0, magicWidth, magicHeight);
@@ -522,9 +527,11 @@ function drawMagicTrail(now = 0) {
     if (p.life <= 0) continue;
     magicCtx.save();
     magicCtx.globalAlpha = p.life * .8;
-    magicCtx.strokeStyle = p.color;
+    magicCtx.strokeStyle = "#f4dcff";
     magicCtx.fillStyle = p.color;
-    magicCtx.lineWidth = 1.2;
+    magicCtx.lineWidth = 1.55;
+    magicCtx.shadowColor = "#f2d8ff";
+    magicCtx.shadowBlur = 7;
     if (p.type === 0) {
       magicCtx.beginPath();
       magicCtx.moveTo(p.x - p.size, p.y);
