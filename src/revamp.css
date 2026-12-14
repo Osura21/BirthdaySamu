@@ -1406,3 +1406,84 @@ footer > span:nth-child(2) {
     font-size: 17px;
   }
 }
+
+/* Keep the cinematic couple scene as a footer moment, never over the greeting. */
+.welcome-content { z-index: 4; }
+.welcome-rain { z-index: 1; opacity: .62; }
+.love-story { z-index: 2; bottom: -32px; scale: .78; transform-origin: 50% 100%; }
+.story-caption { display: none; }
+@media (max-width: 700px) {
+  .love-story { bottom: -12px; scale: .78; }
+}
+@media (min-width: 1151px) and (min-height: 720px) {
+  .love-story {
+    left: 79%;
+    top: 14%;
+    bottom: auto;
+    width: min(600px, 40vw);
+    height: 300px;
+    scale: 1;
+  }
+}
+
+/* A slow moon-and-cloud layer gives the page a living midnight sky. */
+.sky-decor { position: absolute; inset: 0 0 auto; height: 2450px; overflow: hidden; pointer-events: none; z-index: 0; }
+.sky-moon { position: absolute; top: 160px; right: 11%; width: 118px; height: 118px; border-radius: 50%; opacity: .3; background: radial-gradient(circle at 33% 30%,#fff3ff 0 6%,transparent 7%),radial-gradient(circle at 68% 63%,#d8b4eb 0 8%,transparent 9%),radial-gradient(circle at 43% 72%,#c99de0 0 5%,transparent 6%),#d9b5e9; box-shadow: 0 0 35px #d8a8f555,0 0 110px #a461cc33; animation: moon-drift 13s ease-in-out infinite; }
+.sky-moon::after { content: ''; position: absolute; inset: -11px; border: 1px solid #d8b7ea44; border-radius: 50%; transform: rotate(-25deg) scaleX(1.35); }
+.sky-cloud { position: absolute; width: 190px; height: 31px; border-radius: 40px; background: linear-gradient(180deg,#dcbff022,#a77ac016); filter: blur(.2px); opacity: .34; animation: cloud-drift 26s linear infinite; }
+.sky-cloud::before, .sky-cloud::after { content: ''; position: absolute; bottom: 6px; border-radius: 50%; background: inherit; }
+.sky-cloud::before { left: 27px; width: 59px; height: 59px; }
+.sky-cloud::after { left: 83px; width: 44px; height: 44px; }
+.cloud-one { top: 275px; left: 5%; animation-duration: 31s; }
+.cloud-two { top: 750px; right: 4%; scale: .72; opacity: .24; animation-delay: -11s; }
+.cloud-three { top: 1510px; left: 15%; scale: .52; opacity: .2; animation-delay: -19s; }
+@keyframes moon-drift { 0%,100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 16px; rotate: 3deg; } }
+@keyframes cloud-drift { from { translate: -30px 0; } 50% { translate: 35px 8px; } to { translate: -30px 0; } }
+
+/* Photos become clickable stars instead of another heavy gallery block. */
+.constellation-panel { max-width: 980px; margin: -18px auto 70px; }
+.constellation-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; color: #cbb0dc; font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; }
+.constellation-head span { display: inline-flex; align-items: center; gap: 8px; }
+.constellation-head .icon { width: 16px; height: 16px; color: #f0c6ed; }
+.constellation-head small { color: #8f789d; font: italic 15px var(--serif); letter-spacing: 0; text-transform: none; }
+.constellation-sky { position: relative; height: 345px; overflow: hidden; border: 1px solid #cda7e52b; border-radius: 24px; background: radial-gradient(circle at 48% 48%,#7d4b9b4a 0,transparent 25%),radial-gradient(circle at 85% 15%,#4f327345 0,transparent 30%),linear-gradient(145deg,#1e122d,#0f0a19 75%); box-shadow: inset 0 0 50px #08040f99,0 24px 70px #0005; }
+.constellation-sky::before { content: ''; position: absolute; inset: 0; opacity: .45; background-image: radial-gradient(circle,#ead1ff 0 1px,transparent 1.5px),radial-gradient(circle,#b78de4 0 1px,transparent 1.5px); background-position: 20px 30px,80px 90px; background-size: 150px 130px,190px 160px; }
+.constellation-lines { position: absolute; inset: 12% 8%; width: 84%; height: 76%; fill: none; stroke: #d1a7ed45; stroke-width: .35; stroke-dasharray: 1.2 1.8; }
+.memory-star, .wish-star { position: absolute; z-index: 3; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #e6c4ff; cursor: pointer; transform: translate(-50%,-50%); transition: scale .25s ease, filter .25s ease; }
+.memory-star { left: var(--star-x); top: var(--star-y); animation: star-pulse 3.8s ease-in-out var(--star-delay) infinite; }
+.memory-star .icon { width: 25px; height: 25px; filter: drop-shadow(0 0 9px #d0a1ff); }
+.memory-star span { position: absolute; top: 24px; color: #a88bb9; font-size: 7px; letter-spacing: 1px; }
+.memory-star:hover, .memory-star:focus-visible, .wish-star:hover, .wish-star:focus-visible { scale: 1.35; filter: brightness(1.35); }
+.wish-star { width: 31px; height: 31px; color: #f2c3e8; animation: wish-pulse 4.7s ease-in-out infinite; }
+.wish-star .icon { width: 22px; height: 22px; fill: #f0b9df22; filter: drop-shadow(0 0 8px #ed9bd0); animation: wish-float 4.7s ease-in-out infinite; }
+.wish-star-1 { left: 18%; top: 48%; animation-delay: -.8s; }
+.wish-star-2 { left: 28%; top: 34%; animation-delay: -2.4s; }
+.wish-star-3 { left: 43%; top: 75%; animation-delay: -1.7s; }
+.wish-star-4 { left: 60%; top: 42%; animation-delay: -3.2s; }
+.wish-star-5 { left: 76%; top: 70%; animation-delay: -1.2s; }
+.wish-star-6 { left: 87%; top: 46%; animation-delay: -2.8s; }
+.constellation-heart { position: absolute; left: 50%; top: 49%; z-index: 2; display: grid; place-items: center; width: 100px; height: 100px; border: 1px solid #e0b5ef35; border-radius: 50%; transform: translate(-50%,-50%); color: #edb9e4; box-shadow: 0 0 35px #a96acb25, inset 0 0 25px #a96acb18; animation: constellation-breathe 4s ease-in-out infinite; }
+.constellation-heart .icon { width: 27px; height: 27px; fill: #edb9e422; }
+.constellation-heart span { margin-top: -27px; color: #a98ab8; font: italic 14px var(--serif); }
+.secret-wish { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; margin: 12px auto 0; padding: 12px 20px; border: 1px solid #d0a9e43b; border-radius: 99px; background: #251435cc; color: #f0d8f3; font: italic 21px var(--serif); text-align: center; box-shadow: 0 10px 30px #0004; }
+.secret-wish-mark .icon { width: 17px; height: 17px; color: #efafd8; fill: #efafd833; }
+.secret-wish.wish-reveal { animation: wish-reveal .55s ease both; }
+@keyframes star-pulse { 0%,100% { opacity: .6; filter: brightness(.9); } 50% { opacity: 1; filter: brightness(1.25); } }
+@keyframes wish-pulse { 0%,100% { opacity: .66; } 50% { opacity: 1; } }
+@keyframes wish-float { 0%,100% { translate: 0 4px; } 50% { translate: 0 -9px; } }
+@keyframes constellation-breathe { 0%,100% { scale: .96; opacity: .78; } 50% { scale: 1.05; opacity: 1; } }
+@keyframes wish-reveal { from { opacity: 0; translate: 0 9px; scale: .96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+
+#magic-cursor { position: fixed; inset: 0; z-index: 25; width: 100vw; height: 100vh; pointer-events: none; }
+@media (max-width: 700px) {
+  .sky-decor { height: 2200px; }
+  .sky-moon { top: 120px; right: 5%; width: 82px; height: 82px; opacity: .24; }
+  .constellation-panel { margin-top: -8px; margin-bottom: 48px; }
+  .constellation-head { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .constellation-head small { font-size: 14px; }
+  .constellation-sky { height: 330px; border-radius: 18px; }
+  .memory-star .icon { width: 22px; height: 22px; }
+  .memory-star span { top: 21px; font-size: 6px; }
+  .constellation-heart { width: 78px; height: 78px; }
+  .secret-wish { font-size: 18px; }
+}

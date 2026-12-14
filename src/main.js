@@ -69,11 +69,26 @@ const captions = [
   "A little magic called you",
   "Always up for another adventure",
 ];
+const constellationIds = [7, 12, 18, 22, 24, 32, 34, 40, 44, 48, 52, 57];
+const constellationLayout = [
+  [10, 30], [22, 67], [31, 22], [42, 52], [50, 28], [60, 70],
+  [67, 38], [76, 20], [84, 61], [91, 34], [72, 82], [35, 86],
+];
+const secretMessages = [
+  "Adarei manike ♡",
+  "Ummmmmmaa chooty baboo",
+  "Oya thamai mage favourite person.",
+  "Samu, oya nisa mage lokema lassanai.",
+  "Hema universe ekakama mama oyawa thoranawa.",
+  "Mage lassana Samu, mama oyata godak adarei.",
+];
 
 document.querySelector("#app").innerHTML = `
   <a class="skip-link" href="#memories">Skip to our memories</a>
   <div class="page-atmosphere" aria-hidden="true"></div>
+  <div class="sky-decor" aria-hidden="true"><span class="sky-moon"></span><span class="sky-cloud cloud-one"></span><span class="sky-cloud cloud-two"></span><span class="sky-cloud cloud-three"></span></div>
   <canvas id="stardust" aria-hidden="true"></canvas>
+  <canvas id="magic-cursor" aria-hidden="true"></canvas>
   <header class="site-header">
     <a href="#home" class="wordmark" aria-label="For Samu, home">${icon("sparkle")}<span>for Samu<span class="wordmark-dot">.</span></span></a>
     <nav aria-label="Main navigation">
@@ -111,6 +126,16 @@ document.querySelector("#app").innerHTML = `
     <div class="love-ribbon" aria-hidden="true"><div>${Array(4).fill(`<span>57 little moments</span><b>✧</b><span>one favourite person</span><b>✧</b><span>infinite reasons to love you</span><b>✧</b>`).join("")}</div></div>
     <section class="memories section" id="memories" aria-labelledby="memories-title">
       <div class="section-heading reveal"><div><div class="eyebrow">01 <span class="small-line"></span> OUR MEMORY CONSTELLATION</div><h2 id="memories-title">If moments were stars,<br><em>you’d be my whole sky.</em></h2></div><p>Some big adventures. Some beautifully ordinary days.<br>Every one of them, better with you.</p></div>
+      <div class="constellation-panel reveal">
+        <div class="constellation-head"><span>${icon("sparkle")} tap a memory star</span><small>some stars hold a little secret</small></div>
+        <div class="constellation-sky" id="memory-constellation">
+          <svg class="constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 30 31 22 50 28 67 38 91 34 84 61 60 70 72 82 35 86 22 67 42 52 10 30M31 22 42 52M67 38 60 70M50 28 42 52 60 70M84 61 72 82"/></svg>
+          ${constellationIds.map((id, i) => `<button class="memory-star" data-photo="${id}" style="--star-x:${constellationLayout[i][0]}%;--star-y:${constellationLayout[i][1]}%;--star-delay:${(i % 5) * -.6}s" aria-label="Open memory ${id}">${icon("sparkle")}<span>${String(id).padStart(2, "0")}</span></button>`).join("")}
+          ${secretMessages.map((_, i) => `<button class="wish-star wish-star-${i + 1}" data-wish-index="${i}" aria-label="Reveal a secret love message">${icon("heart")}</button>`).join("")}
+          <div class="constellation-heart">${icon("heart")}<span>ours</span></div>
+        </div>
+        <div class="secret-wish" id="secret-wish" role="status" aria-live="polite" hidden></div>
+      </div>
       <div class="memory-grid">${previewIds.map((id, i) => `<button class="memory-card reveal" data-photo="${id}" style="--card-rotation:${[-3, 2, -2, 2.5, -2, 3][i]}deg;--delay:${(i % 3) * 90}ms" aria-label="View ${photoCaption(id)}"><div class="memory-image">${photoTag(id)}<span class="photo-expand">${icon("diagonal")}</span></div><div class="memory-caption"><span>${captions[i]}</span><span class="memory-number">0${i + 1}</span></div></button>`).join("")}</div>
       <div class="gallery-invitation reveal"><div class="mini-photo-stack">${[8, 40, 57].map((id) => photoTag(id)).join("")}</div><p>There’s a whole little world in here.<span>All ${photos.length} of our moments, kept close.</span></p><button class="button button-outline" id="open-gallery">Open our memory box ${icon("grid")}</button></div>
     </section>
@@ -253,6 +278,18 @@ document.querySelectorAll("[data-photo]").forEach((b) =>
     showDialog(lightbox);
   }),
 );
+const secretWish = document.getElementById("secret-wish");
+document.querySelectorAll("[data-wish-index]").forEach((star) =>
+  star.addEventListener("click", () => {
+    const message = secretMessages[Number(star.dataset.wishIndex)] || secretMessages[0];
+    document.querySelectorAll(".wish-star").forEach((item) => item.classList.remove("is-found"));
+    star.classList.add("is-found");
+    secretWish.hidden = false;
+    secretWish.classList.remove("wish-reveal");
+    secretWish.innerHTML = `<span class="secret-wish-mark">${icon("heart")}</span><span>${message}</span>`;
+    requestAnimationFrame(() => secretWish.classList.add("wish-reveal"));
+  }),
+);
 document
   .getElementById("prev-photo")
   .addEventListener("click", () => setPhoto(currentPhoto - 1));
@@ -385,6 +422,100 @@ reducedMotion.addEventListener("change", () => {
   cancelAnimationFrame(starFrame);
   drawStars();
 });
+
+// A tiny canvas trail keeps the magic light: no DOM nodes are created per move.
+const magicCanvas = document.getElementById("magic-cursor");
+const magicCtx = magicCanvas.getContext("2d");
+let magicParticles = [];
+let magicFrame = 0;
+let magicWidth = 0;
+let magicHeight = 0;
+let lastTrail = 0;
+function sizeMagicCanvas() {
+  magicWidth = innerWidth;
+  magicHeight = innerHeight;
+  const dpr = Math.min(devicePixelRatio || 1, 1.5);
+  magicCanvas.width = magicWidth * dpr;
+  magicCanvas.height = magicHeight * dpr;
+  magicCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function addMagicTrail(x, y, burst = false) {
+  const count = burst ? 7 : 2;
+  for (let i = 0; i < count; i++) {
+    magicParticles.push({
+      x: x + (Math.random() - .5) * (burst ? 18 : 7),
+      y: y + (Math.random() - .5) * (burst ? 18 : 7),
+      vx: (Math.random() - .5) * (burst ? 1.8 : .7),
+      vy: -Math.random() * (burst ? 1.5 : .8) - .15,
+      life: 1,
+      size: (burst ? 4 : 2.8) + Math.random() * 2.5,
+      type: (i + magicParticles.length) % 3,
+      color: ["#f0b8df", "#d4b2fa", "#f0d2a9"][Math.floor(Math.random() * 3)],
+    });
+  }
+  magicParticles = magicParticles.slice(-70);
+  if (!magicFrame) magicFrame = requestAnimationFrame(drawMagicTrail);
+}
+function drawMagicHeart(x, y, size) {
+  magicCtx.beginPath();
+  magicCtx.moveTo(x, y + size * .35);
+  magicCtx.bezierCurveTo(x - size * .9, y - size * .2, x - size * .55, y - size, x, y - size * .35);
+  magicCtx.bezierCurveTo(x + size * .55, y - size, x + size * .9, y - size * .2, x, y + size * .35);
+  magicCtx.fill();
+}
+function drawMagicRose(x, y, size) {
+  for (let i = 0; i < 5; i++) {
+    const a = i * Math.PI * .4;
+    magicCtx.beginPath();
+    magicCtx.arc(x + Math.cos(a) * size * .34, y + Math.sin(a) * size * .34, size * .32, 0, Math.PI * 2);
+    magicCtx.fill();
+  }
+  magicCtx.beginPath();
+  magicCtx.arc(x, y, size * .2, 0, Math.PI * 2);
+  magicCtx.fill();
+}
+function drawMagicTrail(now = 0) {
+  magicCtx.clearRect(0, 0, magicWidth, magicHeight);
+  for (const p of magicParticles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += .008;
+    p.life -= .025;
+    if (p.life <= 0) continue;
+    magicCtx.save();
+    magicCtx.globalAlpha = p.life * .8;
+    magicCtx.strokeStyle = p.color;
+    magicCtx.fillStyle = p.color;
+    magicCtx.lineWidth = 1.2;
+    if (p.type === 0) {
+      magicCtx.beginPath();
+      magicCtx.moveTo(p.x - p.size, p.y);
+      magicCtx.lineTo(p.x + p.size, p.y);
+      magicCtx.moveTo(p.x, p.y - p.size);
+      magicCtx.lineTo(p.x, p.y + p.size);
+      magicCtx.stroke();
+    } else if (p.type === 1) {
+      drawMagicHeart(p.x, p.y, p.size);
+    } else {
+      drawMagicRose(p.x, p.y, p.size);
+    }
+    magicCtx.restore();
+  }
+  magicParticles = magicParticles.filter((p) => p.life > 0);
+  magicFrame = magicParticles.length ? requestAnimationFrame(drawMagicTrail) : 0;
+}
+sizeMagicCanvas();
+window.addEventListener("resize", sizeMagicCanvas);
+document.addEventListener("pointermove", (event) => {
+  if (document.hidden || (event.pointerType === "touch" && !event.buttons)) return;
+  const now = performance.now();
+  if (now - lastTrail < 18) return;
+  lastTrail = now;
+  addMagicTrail(event.clientX, event.clientY);
+}, { passive: true });
+document.addEventListener("pointerdown", (event) => {
+  addMagicTrail(event.clientX, event.clientY, true);
+}, { passive: true });
 
 const confettiCanvas = document.getElementById("confetti");
 const confettiCtx = confettiCanvas.getContext("2d");
