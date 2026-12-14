@@ -272,10 +272,10 @@ a:focus-visible {
 }
 .love-ribbon span {
   font-size: 26px;
-  color: #ead5bd;
+  color: #582978;
 }
 .love-ribbon b {
-  color: #d8af9e;
+  color: #8137b3;
 }
 .section {
   max-width: 1280px;
@@ -1547,6 +1547,8 @@ body.page-hidden *::after {
 
 /* Reference palette: layered lavender, vivid violet, dark plum and pearl white. */
 :root {
+  --page-lavender: #e9daf6;
+  --page-lavender-deep: #e3cff1;
   --bg: #eee0fb;
   --paper: #f8f1ff;
   --text: #17182b;
@@ -1562,7 +1564,7 @@ body.page-hidden *::after {
 html,
 body,
 #app {
-  background-color: #eee0fb;
+  background-color: var(--page-lavender);
   color: var(--text);
 }
 
@@ -1571,12 +1573,12 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(ellipse at 50% 22%, #f2e4ff 0, transparent 35%),
-    radial-gradient(ellipse at 4% 48%, #ffe9df 0, transparent 28%),
-    radial-gradient(ellipse at 98% 70%, #f4e5ff 0, transparent 32%),
-    #eee0fb;
+  background: var(--page-lavender);
   color: #17182b;
+}
+
+#app {
+  background: linear-gradient(180deg, var(--page-lavender), var(--page-lavender-deep) 55%, var(--page-lavender));
 }
 
 ::selection {
@@ -1591,10 +1593,8 @@ a:focus-visible {
 
 .page-atmosphere {
   background:
-    radial-gradient(ellipse at 50% 10%, #e9d5ff80, transparent 43%),
-    radial-gradient(ellipse at 5% 42%, #ffe3d466, transparent 36%),
-    radial-gradient(ellipse at 95% 65%, #ead6ff70, transparent 38%),
-    linear-gradient(180deg, #fff 0%, #e8d5fb 52%, #fff 100%);
+    radial-gradient(ellipse at 50% 10%, #bc8ce92b, transparent 60%),
+    radial-gradient(ellipse at 95% 65%, #ba8ce51f, transparent 60%);
 }
 
 .sky-moon {
@@ -1663,7 +1663,7 @@ footer > span:nth-child(3) {
 .surprise-section h2 em,
 .dialog-header h2 em,
 .letter-document h2 em {
-  background: linear-gradient(105deg, #bd68ea 4%, #8052df 58%, #cf6fc5 100%);
+  background: linear-gradient(105deg, #77319e 4%, #62349e 58%, #8b388b 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -2080,7 +2080,7 @@ footer .wordmark {
 
 /* Dark feature sections give the lavender surfaces room to breathe. */
 .memories {
-  background: linear-gradient(155deg, #ead8fc, #f2e8fd 45%, #dfc7f4);
+  background: transparent;
 }
 .hero,
 .birthday-welcome,
@@ -2275,14 +2275,58 @@ footer .wordmark {
   --muted: #665276;
 }
 .center-heading > p {
-  color: #62516f;
+  color: var(--muted);
 }
 .site-header {
-  background: #ead9f9c9;
+  background: transparent;
   box-shadow: none;
 }
 .closing-note {
-  background: linear-gradient(135deg, #e5ccf7, #f1e5fb 50%, #d8b9f0);
+  background: transparent;
+}
+.site-header {
+  backdrop-filter: none;
+  border-color: #8f54b727;
+}
+.love-ribbon {
+  background: #9b62c40c;
+  border-color: #8f54b727;
+}
+.love-ribbon span {
+  color: #582978;
+}
+.love-ribbon b {
+  color: #8137b3;
+}
+.gallery-invitation {
+  background: #ffffff24;
+  border: 1px solid #a670cd35;
+  border-radius: 22px;
+  padding-inline: clamp(16px, 3vw, 32px);
+  box-shadow: 0 12px 35px #51227608;
+}
+.closing-note {
+  box-shadow: none;
+}
+.closing-note > p {
+  color: #34223f;
+}
+.closing-note > p em,
+.closing-note > .handwritten {
+  color: #753599;
+}
+footer {
+  background: transparent;
+  border-color: #8f54b735;
+}
+.surprise-section .center-heading > p {
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  html,
+  dialog {
+    scroll-behavior: auto;
+  }
 }
 @media (max-width: 720px) {
   .hero {

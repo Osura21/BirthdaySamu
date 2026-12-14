@@ -1,3 +1,4 @@
+import { initSmoothScroll } from "./scroll.js";
 import "./style.css";
 import "./birthday.css";
 import "./revamp.css";
@@ -207,49 +208,8 @@ document.querySelectorAll("main > section, .love-ribbon").forEach(el => motionOb
 document.addEventListener("visibilitychange", () =>
   document.body.classList.toggle("page-hidden", document.hidden));
 
-// Animate section navigation even on browsers with native smooth scrolling disabled.
-// Wheel/touch input always takes over immediately.
-let navigationFrame = 0;
-function cancelNavigationScroll() {
-  cancelAnimationFrame(navigationFrame);
-  navigationFrame = 0;
-}
-window.addEventListener("wheel", cancelNavigationScroll, { passive: true });
-window.addEventListener("touchstart", cancelNavigationScroll, { passive: true });
-window.addEventListener("pointerdown", cancelNavigationScroll, { passive: true });
-window.addEventListener("keydown", (event) => {
-  if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", "Escape", " ", "Tab"].includes(event.key)) cancelNavigationScroll();
-});
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener("click", event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const target = document.getElementById(link.hash.slice(1));
-    if (!target) return;
-    event.preventDefault();
-    cancelNavigationScroll();
-    const from = window.scrollY;
-    const to = Math.max(0, Math.min(
-      from + target.getBoundingClientRect().top - 24,
-      document.documentElement.scrollHeight - innerHeight,
-    ));
-    const duration = Math.min(1000, 550 + Math.abs(to - from) * .08);
-    let start;
-    history.pushState(null, "", link.hash);
-    function step(now) {
-      start ??= now;
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
-      window.scrollTo({ top: from + (to - from) * eased, behavior: "instant" });
-      if (progress < 1) navigationFrame = requestAnimationFrame(step);
-      else {
-        navigationFrame = 0;
-        if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-        target.focus({ preventScroll: true });
-      }
-    }
-    navigationFrame = requestAnimationFrame(step);
-  });
-});
+const stopSmoothScroll = initSmoothScroll();
+if (import.meta.hot) import.meta.hot.dispose(stopSmoothScroll);
 
 const navigationObserver = new IntersectionObserver(
   (entries) =>
