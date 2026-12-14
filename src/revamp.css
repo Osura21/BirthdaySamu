@@ -1487,3 +1487,67 @@ footer > span:nth-child(2) {
   .constellation-heart { width: 78px; height: 78px; }
   .secret-wish { font-size: 18px; }
 }
+
+/* The journey between the first day and the birthday chapter. */
+.love-timeline { display: grid; grid-template-columns: 235px 1fr; gap: 38px; align-items: center; max-width: 1100px; margin: 0 auto 78px; padding: 38px 40px 42px; border: 1px solid #cda7e52b; border-radius: 24px; background: radial-gradient(circle at 10% 20%,#75449c35,transparent 42%),linear-gradient(135deg,#1b1028,#110a1b); box-shadow: inset 0 0 45px #08040f66,0 25px 70px #0004; overflow: hidden; }
+.timeline-intro .eyebrow { color: #c9acd7; font-size: 8px; letter-spacing: 2px; }
+.timeline-intro h3 { margin: 16px 0 11px; font: 400 39px/1.02 var(--serif); letter-spacing: -1px; color: #f8eff8; }
+.timeline-intro h3 em { color: #c79cde; }
+.timeline-intro p { color: #a793b2; font-size: 11px; line-height: 1.8; }
+.timeline-track { position: relative; display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.timeline-track::before { content: ''; position: absolute; left: 8%; right: 8%; top: 15px; height: 1px; background: linear-gradient(90deg,transparent,#d0a7eb66,transparent); }
+.timeline-stop { position: relative; z-index: 1; opacity: 0; translate: 0 20px; }
+.love-timeline.is-visible .timeline-stop { animation: timeline-rise .8s var(--ease) var(--timeline-delay) forwards; }
+.timeline-dot { display: block; width: 11px; height: 11px; margin: 10px 0 16px; border: 2px solid #f0c8ec; border-radius: 50%; background: #5e347c; box-shadow: 0 0 0 5px #c99ce622,0 0 16px #e6a9e6aa; }
+.timeline-date { color: #c3a5d2; font-size: 7px; letter-spacing: 1.6px; line-height: 1.4; }
+.timeline-photo { position: relative; width: 100%; height: 112px; margin: 12px 0 15px; overflow: hidden; border: 1px solid #ead3f37a; border-radius: 9px; background: #251431; cursor: pointer; box-shadow: 0 12px 25px #0005; }
+.timeline-photo img { width: 100%; height: 100%; object-fit: cover; transition: scale .45s ease; }
+.timeline-photo:hover img, .timeline-photo:focus-visible img { scale: 1.08; }
+.timeline-photo > span { position: absolute; right: 7px; bottom: 7px; display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid #fff8; border-radius: 50%; background: #171021a8; color: #fff; }
+.timeline-photo > span .icon { width: 13px; height: 13px; }
+.timeline-stop h4 { margin: 0 0 7px; color: #f0e1f3; font: 400 20px/1.1 var(--serif); }
+.timeline-stop p { margin: 0; color: #aa96b6; font-size: 10px; line-height: 1.7; }
+@keyframes timeline-rise { to { opacity: 1; translate: 0 0; } }
+
+/* The candle wish ends in a rose bouquet and a proper love-note reveal. */
+.final-rose-reveal { position: relative; height: 170px; margin: -2px auto 3px; }
+.final-bouquet { position: relative; width: 190px; height: 165px; margin: 0 auto; animation: final-bouquet-sway 4s ease-in-out infinite; }
+.final-stem { position: absolute; z-index: 1; bottom: 23px; left: 94px; width: 4px; height: 103px; border-radius: 5px; background: linear-gradient(#79a878,#315947); transform-origin: 50% 100%; }
+.final-stem.stem-a { height: 105px; rotate: -28deg; }
+.final-stem.stem-b { height: 116px; rotate: -12deg; }
+.final-stem.stem-c { height: 120px; rotate: 6deg; }
+.final-stem.stem-d { height: 102px; rotate: 25deg; }
+.final-rose { position: absolute; z-index: 3; width: 43px; height: 43px; border-radius: 50%; background: radial-gradient(circle at 35% 27%,#ffe5ef 0 10%,transparent 11%),radial-gradient(circle at 36% 40%,#ff91b9 0 25%,#e24c88 46%,#a91d5c 72%,#5c1543 100%); border: 1px solid #ffd9eeaa; box-shadow: 0 0 14px #f38aba99,inset -5px -5px 0 #68144055; }
+.final-rose::before { content: ''; position: absolute; inset: 8px; border: 3px dotted #ffd9ebcc; border-radius: 50%; rotate: 21deg; }
+.final-rose::after { content: ''; position: absolute; left: 13px; bottom: -10px; width: 15px; height: 13px; background: #63a371; clip-path: polygon(50% 0,100% 100%,0 100%); rotate: 18deg; }
+.final-rose-a { left: 23px; top: 35px; scale: .86; }
+.final-rose-b { left: 58px; top: 5px; width: 52px; height: 52px; }
+.final-rose-c { left: 105px; top: 28px; scale: .95; }
+.final-rose-d { left: 71px; top: 47px; width: 39px; height: 39px; }
+.final-rose-e { left: 135px; top: 52px; width: 34px; height: 34px; }
+.final-bouquet-wrap { position: absolute; z-index: 4; left: 61px; bottom: 0; width: 75px; height: 46px; border-radius: 7px 7px 25px 25px; background: linear-gradient(135deg,#f0c1d8,#a34c88); border: 1px solid #ffe1f0aa; transform: rotate(-4deg); box-shadow: inset 0 -8px 0 #65265355; }
+.final-bouquet-wrap::after { content: ''; position: absolute; left: 32px; top: -6px; width: 9px; height: 53px; background: #f7d2e2bb; }
+.final-bouquet-ribbon { position: absolute; z-index: 5; left: 91px; bottom: -17px; width: 12px; height: 42px; background: #f5c1d9; rotate: 4deg; }
+.final-firework { position: absolute; z-index: 0; width: 7px; height: 7px; border-radius: 50%; background: #f6c3ea; box-shadow: 0 -38px 0 #f4b3df,27px -27px 0 #cfa7f4,38px 0 0 #f5d4a8,27px 27px 0 #e6a9d0,0 38px 0 #d0a7f3,-27px 27px 0 #f4d0a9,-38px 0 0 #eba9d5,-27px -27px 0 #d2a4ef; animation: final-firework 2.2s ease-out infinite; }
+.final-firework-a { left: 18%; top: 42%; }
+.final-firework-b { right: 18%; top: 32%; scale: .72; animation-delay: -.9s; }
+.final-love-line { margin: 11px 0 9px; color: #ffd4ef; font: 400 32px/1 var(--serif); text-shadow: 0 0 18px #e79bd766; animation: final-love-glow 2.4s ease-in-out infinite; }
+.final-love-line em { color: #e9a9d7; }
+@keyframes final-bouquet-sway { 0%,100% { rotate: -2deg; translate: 0 0; } 50% { rotate: 2deg; translate: 0 -7px; } }
+@keyframes final-firework { 0%,100% { opacity: .35; scale: .55; } 45% { opacity: 1; scale: 1; } 70% { opacity: .45; scale: .78; } }
+@keyframes final-love-glow { 0%,100% { text-shadow: 0 0 9px #e79bd733; } 50% { text-shadow: 0 0 24px #f4afd699; } }
+@media (max-width: 700px) {
+  .love-timeline { display: block; margin-bottom: 52px; padding: 28px 20px 32px; border-radius: 18px; }
+  .timeline-intro { margin-bottom: 28px; }
+  .timeline-intro h3 { font-size: 34px; }
+  .timeline-track { display: block; padding-left: 20px; }
+  .timeline-track::before { left: 5px; right: auto; top: 16px; bottom: 15px; width: 1px; height: auto; background: linear-gradient(180deg,transparent,#d0a7eb66,transparent); }
+  .timeline-stop { margin-bottom: 29px; padding-left: 18px; }
+  .timeline-stop:last-child { margin-bottom: 0; }
+  .timeline-dot { position: absolute; left: -20px; top: 4px; margin: 0; }
+  .timeline-photo { height: 145px; }
+  .timeline-stop h4 { font-size: 22px; }
+  .timeline-stop p { font-size: 11px; }
+  .final-rose-reveal { height: 150px; scale: .86; transform-origin: 50% 50%; margin-top: -8px; }
+  .final-love-line { font-size: 28px; }
+}
