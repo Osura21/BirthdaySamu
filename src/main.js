@@ -478,7 +478,7 @@ function sizeMagicCanvas() {
   magicCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 function addMagicTrail(x, y, burst = false) {
-  const count = burst ? 7 : 2;
+  const count = burst ? 8 : 3;
   for (let i = 0; i < count; i++) {
     magicParticles.push({
       x: x + (Math.random() - .5) * (burst ? 18 : 7),
@@ -486,11 +486,11 @@ function addMagicTrail(x, y, burst = false) {
       vx: (Math.random() - .5) * (burst ? 1.8 : .7),
       vy: -Math.random() * (burst ? 1.5 : .8) - .15,
       life: 1,
-      size: (burst ? 4 : 2.8) + Math.random() * 2.5,
+      size: (burst ? 5 : 4) + Math.random() * 3,
       type: (i + magicParticles.length) % 3,
       // Deep violet keeps the trail readable over both the lavender page and
       // the dark plum hero. The soft halo is added while drawing below.
-      color: ["#55227f", "#6f2e9d", "#8c3eb3"][Math.floor(Math.random() * 3)],
+      color: ["#321044", "#47135f", "#5d1c7b"][Math.floor(Math.random() * 3)],
     });
   }
   magicParticles = magicParticles.slice(-70);
@@ -523,15 +523,15 @@ function drawMagicTrail(now = 0) {
     p.x += p.vx;
     p.y += p.vy;
     p.vy += .008;
-    p.life -= .025;
+    p.life -= .022;
     if (p.life <= 0) continue;
     magicCtx.save();
-    magicCtx.globalAlpha = p.life * .8;
-    magicCtx.strokeStyle = "#f4dcff";
+    magicCtx.globalAlpha = Math.min(1, p.life * 1.15);
+    magicCtx.strokeStyle = "#36104d";
     magicCtx.fillStyle = p.color;
-    magicCtx.lineWidth = 1.55;
-    magicCtx.shadowColor = "#f2d8ff";
-    magicCtx.shadowBlur = 7;
+    magicCtx.lineWidth = 1.8;
+    magicCtx.shadowColor = "#ffffff";
+    magicCtx.shadowBlur = 3;
     if (p.type === 0) {
       magicCtx.beginPath();
       magicCtx.moveTo(p.x - p.size, p.y);

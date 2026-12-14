@@ -2001,6 +2001,7 @@ footer .wordmark {
 #magic-cursor {
   z-index: 40;
   mix-blend-mode: normal;
+  opacity: 1;
 }
 
 .constellation-head h3 {
